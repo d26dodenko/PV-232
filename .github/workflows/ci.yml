@@ -90,10 +90,10 @@ jobs:
           pip install bandit pip-audit
 
       - name: Bandit security check
-        run: bandit -r pages -ll
+        run: bandit -r TestingPS/lab3/pages -ll
 
       - name: pip-audit dependency check
-        run: pip-audit -r requirements.txt
+        run: pip-audit -r TestingPS/lab3/requirements.txt
 
   # 4. Integration-С‚РµСЃС‚С‹
   integration:
