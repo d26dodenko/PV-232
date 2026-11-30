@@ -84,3 +84,6 @@ def test_products_page_exists():
     products = ProductsPage(page)
 
     assert products.page is page
+
+def test_ci_failure_demo():
+    assert False, "Проверка блокировки CI"
