@@ -8,7 +8,7 @@ on:
 
 jobs:
 
-  # 1. Проверка стиля кода
+  # 1. РџСЂРѕРІРµСЂРєР° СЃС‚РёР»СЏ РєРѕРґР°
   lint:
     name: Lint
     runs-on: ubuntu-latest
@@ -30,7 +30,7 @@ jobs:
       - name: Run lint
         run: ruff check pages tests --select E4,E7,E9
 
-  # 2. Unit-тесты и Coverage
+  # 2. Unit-С‚РµСЃС‚С‹ Рё Coverage
   unit:
     name: Unit Tests
     runs-on: ubuntu-latest
@@ -70,7 +70,7 @@ jobs:
             unit-report.xml
           if-no-files-found: ignore
 
-  # 3. Проверка безопасности
+  # 3. РџСЂРѕРІРµСЂРєР° Р±РµР·РѕРїР°СЃРЅРѕСЃС‚Рё
   security:
     name: Security Checks
     runs-on: ubuntu-latest
@@ -95,7 +95,7 @@ jobs:
       - name: pip-audit dependency check
         run: pip-audit -r requirements.txt
 
-  # 4. Integration-тесты
+  # 4. Integration-С‚РµСЃС‚С‹
   integration:
     name: Integration Tests
     needs: unit
@@ -129,7 +129,7 @@ jobs:
           path: integration-report.xml
           if-no-files-found: ignore
 
-  # 5. E2E-тесты
+  # 5. E2E-С‚РµСЃС‚С‹
   e2e:
     name: E2E Tests
     needs: integration
@@ -163,7 +163,7 @@ jobs:
           path: e2e-report.xml
           if-no-files-found: ignore
 
-  # 6. Сборка разрешена только после всех проверок
+  # 6. РЎР±РѕСЂРєР° СЂР°Р·СЂРµС€РµРЅР° С‚РѕР»СЊРєРѕ РїРѕСЃР»Рµ РІСЃРµС… РїСЂРѕРІРµСЂРѕРє
   build:
     name: Build
     needs:
