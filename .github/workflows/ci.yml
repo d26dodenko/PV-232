@@ -28,7 +28,7 @@ jobs:
           pip install ruff
 
       - name: Run lint
-        run: ruff check pages tests --select E4,E7,E9
+        run: ruff check TestingPS/lab3/pages TestingPS/lab3/tests --select E4,E7,E9
 
   # 2. Unit-С‚РµСЃС‚С‹ Рё Coverage
   unit:
@@ -51,7 +51,7 @@ jobs:
 
       - name: Run unit tests
         run: |
-          pytest tests/unit/ -v \
+          pytest TestingPS/lab3/tests/unit/ -v\
             --cov=pages \
             --cov-report=term-missing \
             --cov-report=xml:coverage.xml \
@@ -118,7 +118,7 @@ jobs:
 
       - name: Run integration tests
         run: |
-          pytest tests/integration/ -v \
+          pytest TestingPS/lab3/tests/integration/ -v \
             --junitxml=integration-report.xml
 
       - name: Upload integration report
@@ -152,7 +152,7 @@ jobs:
 
       - name: Run E2E tests
         run: |
-          pytest tests/test_e2e.py -v \
+          pytest TestingPS/lab3/tests/test_e2e.py -v \
             --junitxml=e2e-report.xml
 
       - name: Upload E2E report
