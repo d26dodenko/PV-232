@@ -1,0 +1,219 @@
+name: Testing Laba-3
+
+on:
+  push:
+    branches:
+      - saulenko_egor_charoei1
+    paths:
+      - 'Testing/lab3/**'
+      - '.github/workflows/lab3-ci.yml'
+  pull_request:
+    paths:
+      - 'Testing/lab3/**'
+      - '.github/workflows/lab3-ci.yml'
+  workflow_dispatch:
+    inputs:
+      demo:
+        description: 'Режим демонстрации отказа'
+        type: choice
+        default: 'none'
+        options:
+          - 'none'
+          - 'unit'
+          - 'coverage'
+          - 'security'
+          - 'e2e'
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: Testing/lab3
+
+env:
+  CI_DEMO: 'none'
+
+jobs:
+  unit-lint:
+    name: unit-lint
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: Testing/lab3/package-lock.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: npm ci
+
+      - name: Unit tests and coverage gate
+        env:
+          DEMO: ${{ inputs.demo || env.CI_DEMO }}
+        run: |
+          case "$DEMO" in
+            unit) npm run demo:unit ;;
+            coverage) npm run demo:coverage ;;
+            *) npm run test:unit ;;
+          esac
+
+      - name: Check unit coverage
+        run: python3 scripts/check_coverage.py coverage/unit/coverage-summary.json
+
+      - run: npm run lint
+
+      - name: JavaScript security gate
+        env:
+          DEMO: ${{ inputs.demo || env.CI_DEMO }}
+        run: |
+          if [ "$DEMO" = security ]; then
+            npm run demo:security
+          else
+            npm run security
+          fi
+
+      - name: Python tooling security
+        run: |
+          python3 -m pip install bandit==1.8.6 safety==3.7.0
+          bash scripts/python-security.sh
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unit-coverage-security
+          path: |
+            Testing/lab3/coverage/unit/
+            Testing/lab3/reports/
+          if-no-files-found: warn
+
+  build:
+    name: build
+    needs: unit-lint
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: Testing/lab3/package-lock.json
+
+      - run: npm ci
+      - run: npm run build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: storefront-build
+          path: Testing/lab3/front/dist/
+          if-no-files-found: error
+
+  integration:
+    name: integration
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: Testing/lab3/package-lock.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: npm ci
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: storefront-build
+          path: Testing/lab3/front/dist/
+
+      - run: npm run test:integration
+
+      - name: Check integration coverage
+        run: python3 scripts/check_coverage.py coverage/integration/coverage-summary.json
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integration-reports
+          path: |
+            Testing/lab3/reports/integration.xml
+            Testing/lab3/coverage/integration/
+          if-no-files-found: warn
+
+  e2e:
+    name: e2e
+    needs: integration
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: Testing/lab3/package-lock.json
+
+      - run: npm ci
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: storefront-build
+          path: Testing/lab3/front/dist/
+
+      - run: npx playwright install --with-deps chromium
+
+      - name: Browser tests
+        env:
+          DEMO: ${{ inputs.demo || env.CI_DEMO }}
+        run: |
+          if [ "$DEMO" = e2e ]; then
+            npm run demo:e2e
+          else
+            npm run test:e2e
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-reports
+          path: |
+            Testing/lab3/playwright-report/
+            Testing/lab3/test-results/
+            Testing/lab3/reports/e2e.xml
+          if-no-files-found: warn
+
+  quality-gate:
+    name: quality-gate
+    needs: [unit-lint, build, integration, e2e]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: All required stages passed
+        working-directory: ${{ runner.temp }}
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import sys
+
+          jobs = json.loads(os.environ["RESULTS"])
+          for name, job in jobs.items():
+              print(f"{name}: {job['result']}")
+
+          if any(job["result"] != "success" for job in jobs.values()):
+              sys.exit("Pipeline blocked")
+          PY
