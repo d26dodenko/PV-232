@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1390" height="580" viewBox="0 0 1390 580">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3z" fill="#4e6d87"/></marker></defs>
+<rect width="100%" height="100%" fill="#f7fafc"/>
+<text x="30" y="38" font-family="Arial" font-size="23" fill="#17324d">Микросервисы ClinicSlot</text>
+<path d="M270,255 L290,255" fill="none" stroke="#4e6d87" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M530,255 L560,105" fill="none" stroke="#4e6d87" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M530,255 L560,255" fill="none" stroke="#4e6d87" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M800,255 L830,255" fill="none" stroke="#4e6d87" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M1070,255 L1090,175" fill="none" stroke="#4e6d87" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M1070,255 L1090,335" fill="none" stroke="#4e6d87" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M1330,175 L1360,175 L1360,475 L1330,475" fill="none" stroke="#4e6d87" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="30" y="220" width="240" height="70" rx="10" fill="#e2eff6" stroke="#476c8b"/>
+<text x="150" y="260" text-anchor="middle" font-family="Arial" font-size="15" fill="#17324d">Браузер</text>
+<rect x="290" y="220" width="240" height="70" rx="10" fill="#e2eff6" stroke="#476c8b"/>
+<text x="410" y="260" text-anchor="middle" font-family="Arial" font-size="15" fill="#17324d">API Gateway</text>
+<rect x="560" y="70" width="240" height="70" rx="10" fill="#e2eff6" stroke="#476c8b"/>
+<text x="680" y="110" text-anchor="middle" font-family="Arial" font-size="15" fill="#17324d">Identity + БД</text>
+<rect x="560" y="220" width="240" height="70" rx="10" fill="#e2eff6" stroke="#476c8b"/>
+<text x="680" y="260" text-anchor="middle" font-family="Arial" font-size="15" fill="#17324d">Scheduling + БД / outbox</text>
+<rect x="830" y="220" width="240" height="70" rx="10" fill="#e2eff6" stroke="#476c8b"/>
+<text x="950" y="260" text-anchor="middle" font-family="Arial" font-size="15" fill="#17324d">Брокер событий</text>
+<rect x="1090" y="140" width="240" height="70" rx="10" fill="#e2eff6" stroke="#476c8b"/>
+<text x="1210" y="180" text-anchor="middle" font-family="Arial" font-size="15" fill="#17324d">Notifications + БД</text>
+<rect x="1090" y="300" width="240" height="70" rx="10" fill="#e2eff6" stroke="#476c8b"/>
+<text x="1210" y="340" text-anchor="middle" font-family="Arial" font-size="15" fill="#17324d">Audit + БД</text>
+<rect x="1090" y="440" width="240" height="70" rx="10" fill="#e2eff6" stroke="#476c8b"/>
+<text x="1210" y="480" text-anchor="middle" font-family="Arial" font-size="15" fill="#17324d">Почтовый сервис</text>
+</svg>
