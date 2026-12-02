@@ -32,7 +32,7 @@ defaults:
     working-directory: Testing/lab3
 
 env:
-  CI_DEMO: 'unit'
+  CI_DEMO: 'coverage'
 
 jobs:
   unit-lint:
