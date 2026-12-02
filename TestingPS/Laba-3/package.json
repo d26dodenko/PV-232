@@ -1,0 +1,13 @@
+{
+  "name": "lab-ui-dasania",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm --prefix frontend run dev -- --host 127.0.0.1",
+    "lint": "npm --prefix frontend run lint",
+    "build": "npm --prefix frontend run build",
+    "test:e2e": "playwright test",
+    "test:e2e:failure": "playwright test --config playwright.failure.config.js"
+  },
+  "devDependencies": {"@playwright/test": "^1.56.1"}
+}

@@ -1,0 +1,58 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.6, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\������������\Desktop\sofia\testing\lab1\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\������������\Desktop\sofia\dasania_renat\TestingPS\Laba-3
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0
+collecting ... collected 33 items
+
+tests/test_api.py::test_public_catalog PASSED                            [  3%]
+tests/test_api.py::test_order_flow PASSED                                [  6%]
+tests/test_api.py::test_remove_flow PASSED                               [  9%]
+tests/test_api.py::test_protected_routes[/api/cart] PASSED               [ 12%]
+tests/test_api.py::test_protected_routes[/api/orders/get] PASSED         [ 15%]
+tests/test_api.py::test_validation PASSED                                [ 18%]
+tests/test_domain.py::test_register_login_and_authorize PASSED           [ 21%]
+tests/test_domain.py::test_invalid_registration[-a@b.test-12345678] PASSED [ 24%]
+tests/test_domain.py::test_invalid_registration[None-a@b.test-12345678] PASSED [ 27%]
+tests/test_domain.py::test_invalid_registration[R-invalid-12345678] PASSED [ 30%]
+tests/test_domain.py::test_invalid_registration[R-None-12345678] PASSED  [ 33%]
+tests/test_domain.py::test_invalid_registration[R-a@b.test-short] PASSED [ 36%]
+tests/test_domain.py::test_invalid_registration[R-a@b.test-None] PASSED  [ 39%]
+tests/test_domain.py::test_duplicate PASSED                              [ 42%]
+tests/test_domain.py::test_invalid_login[no@example.test-StudyPass123] PASSED [ 45%]
+tests/test_domain.py::test_invalid_login[renat@example.test-wrong] PASSED [ 48%]
+tests/test_domain.py::test_invalid_login[renat@example.test-None] PASSED [ 51%]
+tests/test_domain.py::test_invalid_token PASSED                          [ 54%]
+tests/test_domain.py::test_cart_boundaries[1] PASSED                     [ 57%]
+tests/test_domain.py::test_cart_boundaries[99] PASSED                    [ 60%]
+tests/test_domain.py::test_invalid_quantity[0] PASSED                    [ 63%]
+tests/test_domain.py::test_invalid_quantity[-1] PASSED                   [ 66%]
+tests/test_domain.py::test_invalid_quantity[100] PASSED                  [ 69%]
+tests/test_domain.py::test_invalid_quantity[1.5] PASSED                  [ 72%]
+tests/test_domain.py::test_invalid_quantity[True] PASSED                 [ 75%]
+tests/test_domain.py::test_missing_product PASSED                        [ 78%]
+tests/test_domain.py::test_invalid_size PASSED                           [ 81%]
+tests/test_domain.py::test_remove_missing PASSED                         [ 84%]
+tests/test_domain.py::test_invalid_address[] PASSED                      [ 87%]
+tests/test_domain.py::test_invalid_address[123] PASSED                   [ 90%]
+tests/test_domain.py::test_invalid_address[None] PASSED                  [ 93%]
+tests/test_domain.py::test_empty_checkout PASSED                         [ 96%]
+tests/test_domain.py::test_checkout_total_and_isolation PASSED           [100%]
+
+- generated xml file: C:\Users\������������\Desktop\sofia\dasania_renat\TestingPS\Laba-3\results\pytest.xml -
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.12.6-final-0 _______________
+
+Name                  Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------------------
+backend\__init__.py       0      0      0      0   100%
+backend\app.py           63      1      4      1    97%   84
+backend\domain.py        63      0     26      0   100%
+-----------------------------------------------------------------
+TOTAL                   126      1     30      1    99%
+Coverage HTML written to dir results/coverage
+Coverage JSON written to file results/coverage.json
+Required test coverage of 80% reached. Total coverage: 98.72%
+============================= 33 passed in 8.79s ==============================
