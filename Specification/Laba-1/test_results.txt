@@ -1,0 +1,42 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.6, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\������������\Desktop\sofia\testing\lab1\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\������������\Desktop\sofia\dasania_renat\Specification\Laba-1
+plugins: cov-7.1.0
+collecting ... collected 22 items
+
+test_calculator.py::test_operations[2-3-+-5] PASSED                      [  4%]
+test_calculator.py::test_operations[2-3----1] PASSED                     [  9%]
+test_calculator.py::test_operations[2-3-*-6] PASSED                      [ 13%]
+test_calculator.py::test_operations[6-3-/-2] PASSED                      [ 18%]
+test_calculator.py::test_operations[0-0-+-0] PASSED                      [ 22%]
+test_calculator.py::test_operations[-2-3-+-1] PASSED                     [ 27%]
+test_calculator.py::test_operations[-2--3-*-6] PASSED                    [ 31%]
+test_calculator.py::test_operations[0.1-0.2-+-0.3] PASSED                [ 36%]
+test_calculator.py::test_operations[1-3-/-0.3333333333333333] PASSED     [ 40%]
+test_calculator.py::test_operations[0-2-/-0] PASSED                      [ 45%]
+test_calculator.py::test_operations[1e+100-1e+100-*-1e+200] PASSED       [ 50%]
+test_calculator.py::test_operations[5-0-*-0] PASSED                      [ 54%]
+test_calculator.py::test_invalid_inputs[1-0-/-ZeroDivisionError] PASSED  [ 59%]
+test_calculator.py::test_invalid_inputs[0-0-/-ZeroDivisionError] PASSED  [ 63%]
+test_calculator.py::test_invalid_inputs[1-2-%-ValueError] PASSED         [ 68%]
+test_calculator.py::test_invalid_inputs[2-3-+-TypeError] PASSED          [ 72%]
+test_calculator.py::test_invalid_inputs[2-None-+-TypeError] PASSED       [ 77%]
+test_calculator.py::test_invalid_inputs[True-1-+-TypeError] PASSED       [ 81%]
+test_calculator.py::test_invalid_inputs[1-False-+-TypeError] PASSED      [ 86%]
+test_calculator.py::test_invalid_inputs[nan-1-+-ValueError] PASSED       [ 90%]
+test_calculator.py::test_invalid_inputs[1-inf-+-ValueError] PASSED       [ 95%]
+test_calculator.py::test_invalid_inputs[1e+308-1e+308-*-OverflowError] PASSED [100%]
+
+- generated xml file: C:\Users\������������\Desktop\sofia\dasania_renat\Specification\Laba-1\results\pytest.xml -
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.12.6-final-0 _______________
+
+Name            Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------------
+calculator.py      21      0     18      0   100%
+-----------------------------------------------------------
+TOTAL              21      0     18      0   100%
+Coverage HTML written to dir results/coverage
+Coverage JSON written to file results/coverage.json
+============================= 22 passed in 0.72s ==============================

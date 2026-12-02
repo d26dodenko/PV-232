@@ -1,0 +1,12 @@
+{
+  "scope": "calculator.py only",
+  "python": "3.12.6",
+  "loc": 26,
+  "sloc": 22,
+  "lloc": 24,
+  "complexity": {
+    "calculate": 11
+  },
+  "latency_microseconds_median": 0.4880399967078119,
+  "latency_method": "5 repeats of 10000 calls, median per call, excludes interpreter startup and UI"
+}
