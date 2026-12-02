@@ -1,0 +1,6 @@
+# Статический образец для Bandit, НЕ запускать как программу.
+import subprocess
+
+
+def unsafe(command):
+    return subprocess.call(command, shell=True)
