@@ -1,0 +1,29 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.6, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\������������\Desktop\sofia\testing\lab1\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\������������\Desktop\sofia\testing\lab1
+collecting ... collected 21 items
+
+test_delivery.py::test_delivery_cost[TC01-zero-inputs] PASSED            [  4%]
+test_delivery.py::test_delivery_cost[TC02-short] PASSED                  [  9%]
+test_delivery.py::test_delivery_cost[TC03-before-5] PASSED               [ 14%]
+test_delivery.py::test_delivery_cost[TC04-at-5] PASSED                   [ 19%]
+test_delivery.py::test_delivery_cost[TC05-after-5] PASSED                [ 23%]
+test_delivery.py::test_delivery_cost[TC06-middle] PASSED                 [ 28%]
+test_delivery.py::test_delivery_cost[TC07-before-20] PASSED              [ 33%]
+test_delivery.py::test_delivery_cost[TC08-at-20] PASSED                  [ 38%]
+test_delivery.py::test_delivery_cost[TC09-after-20] PASSED               [ 42%]
+test_delivery.py::test_delivery_cost[TC10-long] PASSED                   [ 47%]
+test_delivery.py::test_delivery_cost[TC11-before-5000] PASSED            [ 52%]
+test_delivery.py::test_delivery_cost[TC12-at-5000] PASSED                [ 57%]
+test_delivery.py::test_delivery_cost[TC13-after-5000] PASSED             [ 61%]
+test_delivery.py::test_delivery_cost[TC14-premium-short] PASSED          [ 66%]
+test_delivery.py::test_delivery_cost[TC15-premium-middle] PASSED         [ 71%]
+test_delivery.py::test_delivery_cost[TC16-premium-long] PASSED           [ 76%]
+test_delivery.py::test_delivery_cost[TC17-premium-free] PASSED           [ 80%]
+test_delivery.py::test_invalid_inputs[TC18-negative-amount] PASSED       [ 85%]
+test_delivery.py::test_invalid_inputs[TC19-negative-distance] PASSED     [ 90%]
+test_delivery.py::test_invalid_inputs[TC20-free-invalid-distance] PASSED [ 95%]
+test_delivery.py::test_invalid_inputs[TC21-both-negative] PASSED         [100%]
+
+============================= 21 passed in 0.10s ==============================
