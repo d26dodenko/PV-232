@@ -1,0 +1,64 @@
+
+> test:e2e:failure
+> playwright test --config playwright.failure.config.js
+
+[WebServer] WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+[WebServer]  * Running on http://127.0.0.1:5050
+[WebServer] Press CTRL+C to quit
+[WebServer] 127.0.0.1 - - [30/Nov/2026 09:43:15] "GET /api/health HTTP/1.1" 200 -
+[WebServer] (node:18428) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:18216) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:19576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:19428) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] 127.0.0.1 - - [30/Nov/2026 09:43:20] "GET /api/products HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [30/Nov/2026 09:43:20] "GET /api/products HTTP/1.1" 200 -
+  x  1 demonstrations\intentional-failure.spec.js:3:1 › Intentional failure demonstrates screenshot capture (5.9s)
+
+
+  1) demonstrations\intentional-failure.spec.js:3:1 › Intentional failure demonstrates screenshot capture 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('heading', { name: 'Classic Shirt' })
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('heading', { name: 'Classic Shirt' }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'Classic Shirt' })
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      4 |   await page.goto('/products');
+      5 |   // Заведомо неверное ожидание: демонстрационный товар существует.
+    > 6 |   await expect(page.getByRole('heading', { name: 'Classic Shirt' })).toHaveCount(0);
+        |                                                                      ^
+      7 | });
+      8 |
+        at C:\Users\Пользователь\Desktop\sofia\dasania_renat\TestingPS\Laba-3\demonstrations\intentional-failure.spec.js:6:70
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    results\failure-artifacts\intentional-failure-Intent-ad159-nstrates-screenshot-capture\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: results\failure-artifacts\intentional-failure-Intent-ad159-nstrates-screenshot-capture\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    results\failure-artifacts\intentional-failure-Intent-ad159-nstrates-screenshot-capture\trace.zip
+    Usage:
+
+        npx playwright show-trace results\failure-artifacts\intentional-failure-Intent-ad159-nstrates-screenshot-capture\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    demonstrations\intentional-failure.spec.js:3:1 › Intentional failure demonstrates screenshot capture 

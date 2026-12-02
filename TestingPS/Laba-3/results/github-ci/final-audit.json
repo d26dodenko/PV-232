@@ -1,0 +1,82 @@
+{
+  "rules_for_main": [
+    {
+      "type": "deletion",
+      "ruleset_source_type": "Repository",
+      "ruleset_source": "dasanchik17/lab",
+      "ruleset_id": 28554185
+    },
+    {
+      "type": "non_fast_forward",
+      "ruleset_source_type": "Repository",
+      "ruleset_source": "dasanchik17/lab",
+      "ruleset_id": 28554185
+    },
+    {
+      "type": "required_status_checks",
+      "parameters": {
+        "strict_required_status_checks_policy": true,
+        "do_not_enforce_on_create": true,
+        "required_status_checks": [
+          {
+            "context": "release-gate",
+            "integration_id": 15368
+          }
+        ]
+      },
+      "ruleset_source_type": "Repository",
+      "ruleset_source": "dasanchik17/lab",
+      "ruleset_id": 28554185
+    },
+    {
+      "type": "pull_request",
+      "parameters": {
+        "required_approving_review_count": 0,
+        "dismiss_stale_reviews_on_push": true,
+        "required_reviewers": [],
+        "require_code_owner_review": false,
+        "require_last_push_approval": false,
+        "required_review_thread_resolution": false,
+        "require_extra_approval_for_unattributed_changes": true,
+        "allowed_merge_methods": [
+          "merge",
+          "squash",
+          "rebase"
+        ]
+      },
+      "ruleset_source_type": "Repository",
+      "ruleset_source": "dasanchik17/lab",
+      "ruleset_id": 28554185
+    }
+  ],
+  "rulesets": [
+    {
+      "id": 28554185,
+      "name": "main",
+      "target": "branch",
+      "source_type": "Repository",
+      "source": "dasanchik17/lab",
+      "enforcement": "active",
+      "node_id": "RRS_lACqUmVwb3NpdG9yec5YEj2vzgGzs8k",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/dasanchik17/lab/rulesets/28554185"
+        },
+        "html": {
+          "href": "https://github.com/dasanchik17/lab/rules/28554185"
+        }
+      },
+      "created_at": "2026-12-02T12:38:23.919+03:00",
+      "updated_at": "2026-12-02T12:38:24.149+03:00"
+    }
+  ],
+  "latest_run": [
+    {
+      "id": 46851556217,
+      "html_url": "https://github.com/dasanchik17/lab/actions/runs/46851556217",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "bfabcd2a9794fd6f9e143df30d6dd3fd7cc963e3"
+    }
+  ]
+}

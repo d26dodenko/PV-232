@@ -1,0 +1,14 @@
+{
+  "unit_failure": {
+    "exit_code": 1,
+    "build": "skipped"
+  },
+  "coverage_below_80": {
+    "exit_code": 1,
+    "build": "skipped"
+  },
+  "high_severity_security": {
+    "exit_code": 1,
+    "build": "skipped"
+  }
+}

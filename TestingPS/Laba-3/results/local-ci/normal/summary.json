@@ -1,0 +1,37 @@
+{
+  "mode": "normal",
+  "location": "local only; not GitHub Actions",
+  "stages": [
+    {
+      "name": "lint",
+      "status": "passed",
+      "exit_code": 0
+    },
+    {
+      "name": "unit",
+      "status": "passed",
+      "exit_code": 0
+    },
+    {
+      "name": "security",
+      "status": "passed",
+      "exit_code": 0
+    },
+    {
+      "name": "build",
+      "status": "passed",
+      "exit_code": 0
+    },
+    {
+      "name": "integration",
+      "status": "passed",
+      "exit_code": 0
+    },
+    {
+      "name": "e2e",
+      "status": "passed",
+      "exit_code": 0
+    }
+  ],
+  "release_gate": "passed; no deployment performed"
+}

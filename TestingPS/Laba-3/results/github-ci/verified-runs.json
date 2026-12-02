@@ -1,0 +1,279 @@
+[
+  {
+    "id": 46851012542,
+    "url": "https://github.com/dasanchik17/lab/actions/runs/46851012542",
+    "event": "workflow_dispatch",
+    "head_sha": "bfabcd2a9794fd6f9e143df30d6dd3fd7cc963e3",
+    "status": "completed",
+    "conclusion": "failure",
+    "jobs": [
+      {
+        "name": "unit-lint-security",
+        "id": 143355421024,
+        "conclusion": "failure",
+        "failed_steps": [
+          "Demonstrate High security finding"
+        ]
+      },
+      {
+        "name": "release-gate",
+        "id": 143355585678,
+        "conclusion": "failure",
+        "failed_steps": [
+          "Require successful E2E and all preceding stages"
+        ]
+      },
+      {
+        "name": "build",
+        "id": 143355586095,
+        "conclusion": "skipped",
+        "failed_steps": []
+      },
+      {
+        "name": "integration",
+        "id": 143355586807,
+        "conclusion": "skipped",
+        "failed_steps": []
+      },
+      {
+        "name": "e2e",
+        "id": 143355587794,
+        "conclusion": "skipped",
+        "failed_steps": []
+      }
+    ],
+    "artifacts": [
+      {
+        "name": "unit-coverage-security",
+        "id": 15589820867,
+        "expired": false
+      }
+    ]
+  },
+  {
+    "id": 46850891012,
+    "url": "https://github.com/dasanchik17/lab/actions/runs/46850891012",
+    "event": "workflow_dispatch",
+    "head_sha": "bfabcd2a9794fd6f9e143df30d6dd3fd7cc963e3",
+    "status": "completed",
+    "conclusion": "failure",
+    "jobs": [
+      {
+        "name": "unit-lint-security",
+        "id": 143355011717,
+        "conclusion": "failure",
+        "failed_steps": [
+          "Demonstrate coverage below 80 percent"
+        ]
+      },
+      {
+        "name": "build",
+        "id": 143355214853,
+        "conclusion": "skipped",
+        "failed_steps": []
+      },
+      {
+        "name": "release-gate",
+        "id": 143355216441,
+        "conclusion": "failure",
+        "failed_steps": [
+          "Require successful E2E and all preceding stages"
+        ]
+      },
+      {
+        "name": "integration",
+        "id": 143355217814,
+        "conclusion": "skipped",
+        "failed_steps": []
+      },
+      {
+        "name": "e2e",
+        "id": 143355218865,
+        "conclusion": "skipped",
+        "failed_steps": []
+      }
+    ],
+    "artifacts": [
+      {
+        "name": "unit-coverage-security",
+        "id": 15588666484,
+        "expired": false
+      }
+    ]
+  },
+  {
+    "id": 46850880940,
+    "url": "https://github.com/dasanchik17/lab/actions/runs/46850880940",
+    "event": "workflow_dispatch",
+    "head_sha": "bfabcd2a9794fd6f9e143df30d6dd3fd7cc963e3",
+    "status": "completed",
+    "conclusion": "failure",
+    "jobs": [
+      {
+        "name": "unit-lint-security",
+        "id": 143354967343,
+        "conclusion": "failure",
+        "failed_steps": [
+          "Demonstrate failed unit test"
+        ]
+      },
+      {
+        "name": "release-gate",
+        "id": 143355217632,
+        "conclusion": "failure",
+        "failed_steps": [
+          "Require successful E2E and all preceding stages"
+        ]
+      },
+      {
+        "name": "build",
+        "id": 143355217868,
+        "conclusion": "skipped",
+        "failed_steps": []
+      },
+      {
+        "name": "integration",
+        "id": 143355218174,
+        "conclusion": "skipped",
+        "failed_steps": []
+      },
+      {
+        "name": "e2e",
+        "id": 143355219308,
+        "conclusion": "skipped",
+        "failed_steps": []
+      }
+    ],
+    "artifacts": [
+      {
+        "name": "unit-coverage-security",
+        "id": 15589271907,
+        "expired": false
+      }
+    ]
+  },
+  {
+    "id": 46850755047,
+    "url": "https://github.com/dasanchik17/lab/actions/runs/46850755047",
+    "event": "push",
+    "head_sha": "bfabcd2a9794fd6f9e143df30d6dd3fd7cc963e3",
+    "status": "completed",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "unit-lint-security",
+        "id": 143354536597,
+        "conclusion": "success",
+        "failed_steps": []
+      },
+      {
+        "name": "build",
+        "id": 143354784221,
+        "conclusion": "success",
+        "failed_steps": []
+      },
+      {
+        "name": "integration",
+        "id": 143355011060,
+        "conclusion": "success",
+        "failed_steps": []
+      },
+      {
+        "name": "e2e",
+        "id": 143355181024,
+        "conclusion": "success",
+        "failed_steps": []
+      },
+      {
+        "name": "release-gate",
+        "id": 143356044769,
+        "conclusion": "success",
+        "failed_steps": []
+      }
+    ],
+    "artifacts": [
+      {
+        "name": "shop-build",
+        "id": 15589166127,
+        "expired": false
+      },
+      {
+        "name": "playwright",
+        "id": 15588946168,
+        "expired": false
+      },
+      {
+        "name": "unit-coverage-security",
+        "id": 15588072885,
+        "expired": false
+      },
+      {
+        "name": "integration",
+        "id": 15587074755,
+        "expired": false
+      }
+    ]
+  },
+  {
+    "id": 46841273767,
+    "url": "https://github.com/dasanchik17/lab/actions/runs/46841273767",
+    "event": "push",
+    "head_sha": "2a9d8194bf318ef520e9cb6acb03994bcb097b2a",
+    "status": "completed",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "unit-lint-security",
+        "id": 143322216485,
+        "conclusion": "success",
+        "failed_steps": []
+      },
+      {
+        "name": "build",
+        "id": 143322451258,
+        "conclusion": "success",
+        "failed_steps": []
+      },
+      {
+        "name": "integration",
+        "id": 143322628973,
+        "conclusion": "success",
+        "failed_steps": []
+      },
+      {
+        "name": "e2e",
+        "id": 143322771883,
+        "conclusion": "success",
+        "failed_steps": []
+      },
+      {
+        "name": "release-gate",
+        "id": 143323586785,
+        "conclusion": "success",
+        "failed_steps": []
+      }
+    ],
+    "artifacts": [
+      {
+        "name": "playwright",
+        "id": 15585445144,
+        "expired": false
+      },
+      {
+        "name": "integration",
+        "id": 15584588028,
+        "expired": false
+      },
+      {
+        "name": "shop-build",
+        "id": 15584408418,
+        "expired": false
+      },
+      {
+        "name": "unit-coverage-security",
+        "id": 15583423704,
+        "expired": false
+      }
+    ]
+  }
+]

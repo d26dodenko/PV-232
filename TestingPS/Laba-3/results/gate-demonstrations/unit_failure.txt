@@ -1,0 +1,22 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.6, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\������������\Desktop\sofia\testing\lab1\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\������������\Desktop\sofia\dasania_renat\TestingPS\Laba-3
+configfile: pytest.ini
+plugins: cov-7.1.0
+collecting ... collected 1 item
+
+demonstrations/failing_test.py::test_intentional_failure FAILED          [100%]
+
+================================== FAILURES ===================================
+__________________________ test_intentional_failure ___________________________
+
+    def test_intentional_failure():
+>       assert 2 + 2 == 5, "Intentional test failure to verify build blocking"
+E       AssertionError: Intentional test failure to verify build blocking
+E       assert (2 + 2) == 5
+
+demonstrations\failing_test.py:5: AssertionError
+=========================== short test summary info ===========================
+FAILED demonstrations/failing_test.py::test_intentional_failure - AssertionEr...
+============================== 1 failed in 0.13s ==============================

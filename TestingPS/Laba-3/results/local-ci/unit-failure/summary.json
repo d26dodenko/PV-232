@@ -1,0 +1,33 @@
+{
+  "mode": "unit-failure",
+  "location": "local only; not GitHub Actions",
+  "stages": [
+    {
+      "name": "lint",
+      "status": "passed",
+      "exit_code": 0
+    },
+    {
+      "name": "unit",
+      "status": "failed",
+      "exit_code": 1
+    },
+    {
+      "name": "security",
+      "status": "skipped"
+    },
+    {
+      "name": "build",
+      "status": "skipped"
+    },
+    {
+      "name": "integration",
+      "status": "skipped"
+    },
+    {
+      "name": "e2e",
+      "status": "skipped"
+    }
+  ],
+  "release_gate": "skipped"
+}

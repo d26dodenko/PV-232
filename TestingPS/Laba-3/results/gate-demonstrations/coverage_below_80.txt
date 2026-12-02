@@ -1,0 +1,23 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.6, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\������������\Desktop\sofia\dasania_renat\TestingPS\Laba-3
+configfile: pytest.ini
+plugins: cov-7.1.0
+collected 1 item
+
+tests\test_api.py .
+ERROR: Coverage failure: total of 46 is less than fail-under=80
+                                                                         [100%]
+
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.12.6-final-0 _______________
+
+Name                  Stmts   Miss  Cover   Missing
+---------------------------------------------------
+backend\__init__.py       0      0   100%
+backend\app.py           63     22    65%   13, 17, 24-25, 33-35, 39-41, 56, 60-63, 67-68, 72-74, 78, 84
+backend\domain.py        63     46    27%   26-39, 42-47, 50-52, 55-64, 67-70, 73-83
+---------------------------------------------------
+TOTAL                   126     68    46%
+FAIL Required test coverage of 80% not reached. Total coverage: 46.03%
+============================== 1 passed in 0.94s ==============================

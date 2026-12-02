@@ -1,0 +1,62 @@
+
+> test:e2e
+> playwright test
+
+
+Running 6 tests using 1 worker
+
+  ok 1 e2e\shop.spec.js:20:1 › E2E01 registration (3.4s)
+  ok 2 e2e\shop.spec.js:25:1 › E2E02 login (2.9s)
+  ok 3 e2e\shop.spec.js:30:1 › E2E03 product search (503ms)
+  ok 4 e2e\shop.spec.js:40:1 › E2E04 add to cart (9.4s)
+  ok 5 e2e\shop.spec.js:46:1 › E2E05 order checkout (9.8s)
+  ok 6 e2e\shop.spec.js:55:1 › E2E06 logout and protected route (7.2s)
+
+  6 passed (37.5s)
+[WebServer] WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+[WebServer]  * Running on http://127.0.0.1:5050
+[WebServer] Press CTRL+C to quit
+[WebServer] 127.0.0.1 - - [02/Dec/2026 11:28:09] "GET /api/health HTTP/1.1" 200 -
+[WebServer] (node:7868) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:2824) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:18852) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:15920) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] 127.0.0.1 - - [02/Dec/2026 11:28:13] "POST /api/users/register HTTP/1.1" 201 -
+[WebServer] 127.0.0.1 - - [02/Dec/2026 11:28:15] "POST /api/users/register HTTP/1.1" 201 -
+[WebServer] 127.0.0.1 - - [02/Dec/2026 11:28:16] "POST /api/users/login HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [02/Dec/2026 11:28:18] "GET /api/products HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [02/Dec/2026 11:28:18] "GET /api/products HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [02/Dec/2026 11:28:18] "GET /api/products HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [02/Dec/2026 11:28:18] "GET /api/products HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [02/Dec/2026 11:28:19] "POST /api/users/register HTTP/1.1" 201 -
+[WebServer] 127.0.0.1 - - [02/Dec/2026 11:28:19] "POST /api/users/login HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [02/Dec/2026 11:28:21] "GET /api/products HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [02/Dec/2026 11:28:21] "GET /api/products HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [02/Dec/2026 11:28:22] "GET /api/products HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [02/Dec/2026 11:28:22] "GET /api/products HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [02/Dec/2026 11:28:22] "POST /api/cart/add HTTP/1.1" 201 -
+[WebServer] 127.0.0.1 - - [02/Dec/2026 11:28:28] "GET /api/cart HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [02/Dec/2026 11:28:28] "GET /api/cart HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [02/Dec/2026 11:28:28] "POST /api/users/register HTTP/1.1" 201 -
+[WebServer] 127.0.0.1 - - [02/Dec/2026 11:28:29] "POST /api/users/login HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [02/Dec/2026 11:28:31] "GET /api/products HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [02/Dec/2026 11:28:31] "GET /api/products HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [02/Dec/2026 11:28:31] "GET /api/products HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [02/Dec/2026 11:28:31] "GET /api/products HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [02/Dec/2026 11:28:31] "POST /api/cart/add HTTP/1.1" 201 -
+[WebServer] 127.0.0.1 - - [02/Dec/2026 11:28:38] "GET /api/cart HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [02/Dec/2026 11:28:38] "GET /api/cart HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [02/Dec/2026 11:28:38] "GET /api/cart HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [02/Dec/2026 11:28:38] "GET /api/cart HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [02/Dec/2026 11:28:38] "[WebServer] POST /api/orders/create HTTP/1.1" 201 -
+[WebServer] 127.0.0.1 - - [02/Dec/2026 11:28:38] "GET /api/orders/get HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [02/Dec/2026 11:28:38] "GET /api/orders/get HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [02/Dec/2026 11:28:38] "GET /api/cart HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [02/Dec/2026 11:28:38] "POST /api/users/register HTTP/1.1" 201 -
+[WebServer] 127.0.0.1 - - [02/Dec/2026 11:28:39] "POST /api/users/login HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [02/Dec/2026 11:28:41] "GET /api/products HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [02/Dec/2026 11:28:41] "GET /api/products HTTP/1.1" 200 -

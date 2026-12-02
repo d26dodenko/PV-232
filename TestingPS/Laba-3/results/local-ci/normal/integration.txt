@@ -1,0 +1,17 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.6, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Пользователь\Desktop\sofia\testing\lab1\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Пользователь\Desktop\sofia\dasania_renat\TestingPS\Laba-3
+configfile: pytest.ini
+plugins: cov-7.1.0
+collecting ... collected 6 items
+
+tests/test_api.py::test_public_catalog PASSED                            [ 16%]
+tests/test_api.py::test_order_flow PASSED                                [ 33%]
+tests/test_api.py::test_remove_flow PASSED                               [ 50%]
+tests/test_api.py::test_protected_routes[/api/cart] PASSED               [ 66%]
+tests/test_api.py::test_protected_routes[/api/orders/get] PASSED         [ 83%]
+tests/test_api.py::test_validation PASSED                                [100%]
+
+- generated xml file: C:\Users\Пользователь\Desktop\sofia\dasania_renat\TestingPS\Laba-3\results\local-ci\normal\integration.xml -
+============================== 6 passed in 0.82s ==============================
