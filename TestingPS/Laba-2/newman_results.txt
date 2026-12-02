@@ -1,0 +1,276 @@
+
+> test
+> newman run LabAPI_Dasania/LabAPI_Dasania.postman_collection.json -e LabAPI_Dasania/LabAPI_Dasania.postman_environment.json --reporters cli,json,junit --reporter-json-export results/newman.json --reporter-junit-export results/newman.xml --timeout-request 15000
+
+newman
+
+LabAPI_Dasania
+
+□ Health
+└ API01 — Доступность
+  GET https://restful-booker.herokuapp.com/ping [201 Created, 747B, 1022ms]
+  √  Ожидаемый статус 201
+  √  Время ответа < 2000 мс
+  √  Ответ сервиса не пустой
+
+□ Auth
+└ API02 — Получение токена
+  POST https://restful-booker.herokuapp.com/auth [200 OK, 774B, 276ms]
+  √  Ожидаемый статус 200
+  √  Время ответа < 2000 мс
+  √  Токен получен
+
+└ API03 — Неверный логин
+  POST https://restful-booker.herokuapp.com/auth [200 OK, 775B, 234ms]
+  √  Ожидаемый статус 200
+  √  Время ответа < 2000 мс
+  √  Отказ авторизации
+
+└ API04 — Неверный пароль
+  POST https://restful-booker.herokuapp.com/auth [200 OK, 775B, 245ms]
+  √  Ожидаемый статус 200
+  √  Время ответа < 2000 мс
+  √  Отказ авторизации
+
+□ Booking
+└ API05 — Список бронирований
+  GET https://restful-booker.herokuapp.com/booking [200 OK, 16.16kB, 573ms]
+  √  Ожидаемый статус 200
+  √  Время ответа < 2000 мс
+  √  Список идентификаторов
+
+└ API06 — Создание
+  POST https://restful-booker.herokuapp.com/booking [200 OK, 956B, 212ms]
+  √  Ожидаемый статус 200
+  √  Время ответа < 2000 мс
+  √  Создан объект бронирования
+
+└ API07 — Чтение созданного
+  GET https://restful-booker.herokuapp.com/booking/1239 [200 OK, 927B, 168ms]
+  √  Ожидаемый статус 200
+  √  Время ответа < 2000 мс
+  √  Структура бронирования
+  √  Прочитана исходная цена
+
+└ API08 — Полное обновление PUT
+  PUT https://restful-booker.herokuapp.com/booking/1239 [200 OK, 927B, 511ms]
+  √  Ожидаемый статус 200
+  √  Время ответа < 2000 мс
+  √  Структура бронирования
+  √  Цена после PUT равна 250
+
+└ API09 — Частичное обновление PATCH
+  PATCH https://restful-booker.herokuapp.com/booking/1239 [200 OK, 928B, 221ms]
+  √  Ожидаемый статус 200
+  √  Время ответа < 2000 мс
+  √  Структура бронирования
+  √  PATCH сохранил Dinner
+
+└ API10 — Чтение после обновлений
+  GET https://restful-booker.herokuapp.com/booking/1239 [200 OK, 928B, 186ms]
+  √  Ожидаемый статус 200
+  √  Время ответа < 2000 мс
+  √  Структура бронирования
+  √  Цена после PUT равна 250
+  √  PATCH сохранил Dinner
+
+└ API11 — PUT без токена
+  PUT https://restful-booker.herokuapp.com/booking/1239 [403 Forbidden, 763B, 573ms]
+  √  Ожидаемый статус 403
+  √  Время ответа < 2000 мс
+  √  Ответ об ошибке не пустой
+
+└ API12 — PATCH с неверным токеном
+  PATCH https://restful-booker.herokuapp.com/booking/1239 [403 Forbidden, 763B, 222ms]
+  √  Ожидаемый статус 403
+  √  Время ответа < 2000 мс
+  √  Ответ об ошибке не пустой
+
+└ API13 — Несуществующий ID
+  GET https://restful-booker.herokuapp.com/booking/2147483647 [404 Not Found, 763B, 171ms]
+  √  Ожидаемый статус 404
+  √  Время ответа < 2000 мс
+  √  Ответ об ошибке не пустой
+
+└ API14 — Некорректный JSON
+  POST https://restful-booker.herokuapp.com/booking [400 Bad Request, 756B, 238ms]
+  √  Ожидаемый статус 400
+  √  Время ответа < 2000 мс
+  √  Ответ об ошибке не пустой
+
+└ API15 — Отсутствует обязательное поле
+  POST https://restful-booker.herokuapp.com/booking [500 Internal Server Error, 777B, 168ms]
+  1. Ожидаемый статус 400
+  √  Время ответа < 2000 мс
+  √  Ответ об ошибке не пустой
+
+└ API16 — Неверный тип totalprice
+  POST https://restful-booker.herokuapp.com/booking [200 OK, 961B, 161ms]
+  2. Ожидаемый статус 400
+  √  Время ответа < 2000 мс
+  √  Ответ об ошибке не пустой
+
+└ CLEAN16 — Удаление своего граничного бронирования
+  DELETE https://restful-booker.herokuapp.com/booking/1263 [201 Created, 747B, 236ms]
+  √  Ожидаемый статус 201
+  √  Время ответа < 2000 мс
+  √  Ответ сервиса не пустой
+
+└ API17 — Пустое имя
+  POST https://restful-booker.herokuapp.com/booking [200 OK, 944B, 196ms]
+  3. Ожидаемый статус 400
+  √  Время ответа < 2000 мс
+  √  Ответ об ошибке не пустой
+
+└ CLEAN17 — Удаление своего граничного бронирования
+  DELETE https://restful-booker.herokuapp.com/booking/1265 [201 Created, 743B, 278ms]
+  √  Ожидаемый статус 201
+  √  Время ответа < 2000 мс
+  √  Ответ сервиса не пустой
+
+└ API18 — Имя из 1001 символа
+  POST https://restful-booker.herokuapp.com/booking [200 OK, 1.94kB, 185ms]
+  4. Ожидаемый статус 400
+  √  Время ответа < 2000 мс
+  √  Ответ об ошибке не пустой
+
+└ CLEAN18 — Удаление своего граничного бронирования
+  DELETE https://restful-booker.herokuapp.com/booking/1271 [201 Created, 743B, 251ms]
+  √  Ожидаемый статус 201
+  √  Время ответа < 2000 мс
+  √  Ответ сервиса не пустой
+
+└ API19 — Нулевая цена
+  POST https://restful-booker.herokuapp.com/booking [200 OK, 954B, 296ms]
+  √  Ожидаемый статус 200
+  √  Время ответа < 2000 мс
+  √  Создан объект бронирования
+
+└ CLEAN19 — Удаление своего граничного бронирования
+  DELETE https://restful-booker.herokuapp.com/booking/1275 [201 Created, 755B, 158ms]
+  √  Ожидаемый статус 201
+  √  Время ответа < 2000 мс
+  √  Ответ сервиса не пустой
+
+└ API20 — Отрицательная цена
+  POST https://restful-booker.herokuapp.com/booking [200 OK, 967B, 231ms]
+  5. Ожидаемый статус 400
+  √  Время ответа < 2000 мс
+  √  Ответ об ошибке не пустой
+
+└ CLEAN20 — Удаление своего граничного бронирования
+  DELETE https://restful-booker.herokuapp.com/booking/1281 [201 Created, 755B, 184ms]
+  √  Ожидаемый статус 201
+  √  Время ответа < 2000 мс
+  √  Ответ сервиса не пустой
+
+└ API21 — Очень большая цена
+  POST https://restful-booker.herokuapp.com/booking [200 OK, 975B, 203ms]
+  √  Ожидаемый статус 200
+  √  Время ответа < 2000 мс
+  √  Создан объект бронирования
+
+└ CLEAN21 — Удаление своего граничного бронирования
+  DELETE https://restful-booker.herokuapp.com/booking/1286 [201 Created, 747B, 224ms]
+  √  Ожидаемый статус 201
+  √  Время ответа < 2000 мс
+  √  Ответ сервиса не пустой
+
+└ API22 — Выезд раньше въезда
+  POST https://restful-booker.herokuapp.com/booking [200 OK, 960B, 167ms]
+  6. Ожидаемый статус 400
+  √  Время ответа < 2000 мс
+  √  Ответ об ошибке не пустой
+
+└ CLEAN22 — Удаление своего граничного бронирования
+  DELETE https://restful-booker.herokuapp.com/booking/1292 [201 Created, 747B, 159ms]
+  √  Ожидаемый статус 201
+  √  Время ответа < 2000 мс
+  √  Ответ сервиса не пустой
+
+└ API23 — Неверный формат даты
+  POST https://restful-booker.herokuapp.com/booking [200 OK, 960B, 212ms]
+  7. Ожидаемый статус 400
+  √  Время ответа < 2000 мс
+  √  Ответ об ошибке не пустой
+
+└ CLEAN23 — Удаление своего граничного бронирования
+  DELETE https://restful-booker.herokuapp.com/booking/1297 [201 Created, 747B, 278ms]
+  √  Ожидаемый статус 201
+  √  Время ответа < 2000 мс
+  √  Ответ сервиса не пустой
+
+└ API24 — Удаление созданного бронирования
+  DELETE https://restful-booker.herokuapp.com/booking/1239 [201 Created, 747B, 165ms]
+  √  Ожидаемый статус 201
+  √  Время ответа < 2000 мс
+  √  Ответ сервиса не пустой
+
+└ API25 — Чтение удалённого
+  GET https://restful-booker.herokuapp.com/booking/1239 [404 Not Found, 751B, 167ms]
+  √  Ожидаемый статус 404
+  √  Время ответа < 2000 мс
+  √  Ответ об ошибке не пустой
+
+└ API26 — Неподдерживаемый метод
+  POST https://restful-booker.herokuapp.com/booking/1239 [404 Not Found, 751B, 207ms]
+  √  Ожидаемый статус 404
+  √  Время ответа < 2000 мс
+  √  Ответ об ошибке не пустой
+
+┌─────────────────────────┬─────────────────────┬─────────────────────┐
+│                         │            executed │              failed │
+├─────────────────────────┼─────────────────────┼─────────────────────┤
+│              iterations │                   1 │                   0 │
+├─────────────────────────┼─────────────────────┼─────────────────────┤
+│                requests │                  34 │                   0 │
+├─────────────────────────┼─────────────────────┼─────────────────────┤
+│            test-scripts │                  34 │                   0 │
+├─────────────────────────┼─────────────────────┼─────────────────────┤
+│      prerequest-scripts │                  16 │                   0 │
+├─────────────────────────┼─────────────────────┼─────────────────────┤
+│              assertions │                 107 │                   7 │
+├─────────────────────────┴─────────────────────┴─────────────────────┤
+│ total run duration: 9.9s                                            │
+├─────────────────────────────────────────────────────────────────────┤
+│ total data received: 19.3kB (approx)                                │
+├─────────────────────────────────────────────────────────────────────┤
+│ average response time: 264ms [min: 158ms, max: 1022ms, s.d.: 168ms] │
+└─────────────────────────────────────────────────────────────────────┘
+
+[31m  # [39m[31m failure        [39m[31m detail                                                   [39m
+[90m    [39m[90m                [39m[90m                                                          [39m
+ 1.  AssertionError  Ожидаемый статус 400                                     
+                     expected response to have status code 400 but got 500    
+                     at assertion:0 in test-script                            
+                     inside "Booking / API15 — Отсутствует обязательное поле" 
+[90m    [39m[90m                [39m[90m                                                          [39m
+ 2.  AssertionError  Ожидаемый статус 400                                     
+                     expected response to have status code 400 but got 200    
+                     at assertion:0 in test-script                            
+                     inside "Booking / API16 — Неверный тип totalprice"       
+[90m    [39m[90m                [39m[90m                                                          [39m
+ 3.  AssertionError  Ожидаемый статус 400                                     
+                     expected response to have status code 400 but got 200    
+                     at assertion:0 in test-script                            
+                     inside "Booking / API17 — Пустое имя"                    
+[90m    [39m[90m                [39m[90m                                                          [39m
+ 4.  AssertionError  Ожидаемый статус 400                                     
+                     expected response to have status code 400 but got 200    
+                     at assertion:0 in test-script                            
+                     inside "Booking / API18 — Имя из 1001 символа"           
+[90m    [39m[90m                [39m[90m                                                          [39m
+ 5.  AssertionError  Ожидаемый статус 400                                     
+                     expected response to have status code 400 but got 200    
+                     at assertion:0 in test-script                            
+                     inside "Booking / API20 — Отрицательная цена"            
+[90m    [39m[90m                [39m[90m                                                          [39m
+ 6.  AssertionError  Ожидаемый статус 400                                     
+                     expected response to have status code 400 but got 200    
+                     at assertion:0 in test-script                            
+                     inside "Booking / API22 — Выезд раньше въезда"           
+[90m    [39m[90m                [39m[90m                                                          [39m
+ 7.  AssertionError  Ожидаемый статус 400                                     
+                     expected response to have status code 400 but got 200    
+                     at assertion:0 in test-script                            
+                     inside "Booking / API23 — Неверный формат даты"          

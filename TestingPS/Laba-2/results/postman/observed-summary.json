@@ -1,0 +1,36 @@
+{
+  "source": "Manually transcribed from the Postman Collection Runner UI; not a native JSON export",
+  "date": "2026-12-02",
+  "application_version": "11.117.0",
+  "storage_mode": "Local View",
+  "collection": "LabAPI_Dasania",
+  "environment": "LabAPI_Dasania",
+  "iterations": 1,
+  "configured_requests": 34,
+  "assertions": 107,
+  "passed": 100,
+  "failed": 7,
+  "skipped": 0,
+  "errors": 0,
+  "duration_ms": 8513,
+  "average_response_ms": 174,
+  "failed_case_ids": [
+    "API15",
+    "API16",
+    "API17",
+    "API18",
+    "API20",
+    "API22",
+    "API23"
+  ],
+  "observed_cleanup": {
+    "API24": 201,
+    "API25": 404
+  },
+  "screenshots": [
+    "01-run-settings.jpg",
+    "02-run-results.jpg",
+    "03-failed-checks-first.jpg",
+    "04-failed-checks-last.jpg"
+  ]
+}

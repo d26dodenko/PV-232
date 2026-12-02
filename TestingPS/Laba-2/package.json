@@ -1,0 +1,10 @@
+{
+  "name": "lab-api-dasania",
+  "private": true,
+  "scripts": {
+    "test": "newman run LabAPI_Dasania/LabAPI_Dasania.postman_collection.json -e LabAPI_Dasania/LabAPI_Dasania.postman_environment.json --reporters cli,json,junit --reporter-json-export results/newman.json --reporter-junit-export results/newman.xml --timeout-request 15000"
+  },
+  "devDependencies": {
+    "newman": "^6.2.3"
+  }
+}

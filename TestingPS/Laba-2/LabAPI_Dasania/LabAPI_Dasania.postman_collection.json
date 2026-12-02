@@ -1,0 +1,1383 @@
+{
+  "info": {
+    "name": "LabAPI_Dasania",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Собственные позитивные, негативные и граничные сценарии. Негативные ожидания валидации могут выявлять дефекты учебного API."
+  },
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "API01 — Доступность",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/ping",
+            "description": "Доступность. Тип: Позитивный. Входы: метод/путь и body запроса. Ожидаемый код: 201; время < 2000 мс; содержимое согласно проверкам Tests."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Время ответа < 2000 мс\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Ответ сервиса не пустой\", () => pm.expect(pm.response.text().length).to.be.above(0));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "API02 — Получение токена",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth",
+            "description": "Получение токена. Тип: Позитивный. Входы: метод/путь и body запроса. Ожидаемый код: 200; время < 2000 мс; содержимое согласно проверкам Tests.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\": \"admin\", \"password\": \"password123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Время ответа < 2000 мс\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Токен получен\", () => pm.expect(pm.response.json().token).to.be.a(\"string\").and.not.empty);",
+                  "try { const value=pm.response.json().token; if(value !== undefined) pm.environment.set(\"token\", value); } catch(e) { console.log(\"Не удалось извлечь token\"); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API03 — Неверный логин",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth",
+            "description": "Неверный логин. Тип: Негативный. Входы: метод/путь и body запроса. Ожидаемый код: 200; время < 2000 мс; содержимое согласно проверкам Tests.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\": \"wrong\", \"password\": \"password123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Время ответа < 2000 мс\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Отказ авторизации\", () => { pm.expect(pm.response.json()).to.have.property(\"reason\"); pm.expect(pm.response.json()).not.to.have.property(\"token\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API04 — Неверный пароль",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth",
+            "description": "Неверный пароль. Тип: Негативный. Входы: метод/путь и body запроса. Ожидаемый код: 200; время < 2000 мс; содержимое согласно проверкам Tests.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\": \"admin\", \"password\": \"wrong\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Время ответа < 2000 мс\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Отказ авторизации\", () => { pm.expect(pm.response.json()).to.have.property(\"reason\"); pm.expect(pm.response.json()).not.to.have.property(\"token\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Booking",
+      "item": [
+        {
+          "name": "API05 — Список бронирований",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking",
+            "description": "Список бронирований. Тип: Позитивный. Входы: метод/путь и body запроса. Ожидаемый код: 200; время < 2000 мс; содержимое согласно проверкам Tests."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Время ответа < 2000 мс\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Список идентификаторов\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API06 — Создание",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking",
+            "description": "Создание. Тип: Позитивный. Входы: метод/путь и body запроса. Ожидаемый код: 200; время < 2000 мс; содержимое согласно проверкам Tests.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"firstname\": \"Renat_{{$timestamp}}\", \"lastname\": \"Dasania_Lab\", \"totalprice\": 120, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2027-01-01\", \"checkout\": \"2027-01-05\"}, \"additionalneeds\": \"Breakfast\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Время ответа < 2000 мс\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Создан объект бронирования\", () => { const j=pm.response.json(); pm.expect(j.bookingid).to.be.a(\"number\"); pm.expect(j.booking).to.be.an(\"object\"); });",
+                  "try { const value=pm.response.json().bookingid; if(value !== undefined) pm.environment.set(\"bookingId\", value); } catch(e) { console.log(\"Не удалось извлечь bookingid\"); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API07 — Чтение созданного",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/{{bookingId}}",
+            "description": "Чтение созданного. Тип: Позитивный. Входы: метод/путь и body запроса. Ожидаемый код: 200; время < 2000 мс; содержимое согласно проверкам Tests."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Время ответа < 2000 мс\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Структура бронирования\", () => { const j=pm.response.json(); pm.expect(j).to.include.all.keys(\"firstname\", \"lastname\", \"totalprice\", \"bookingdates\"); });",
+                  "pm.test(\"Прочитана исходная цена\", () => pm.expect(pm.response.json().totalprice).to.eql(120));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API08 — Полное обновление PUT",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/{{bookingId}}",
+            "description": "Полное обновление PUT. Тип: Позитивный. Входы: метод/путь и body запроса. Ожидаемый код: 200; время < 2000 мс; содержимое согласно проверкам Tests.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"firstname\": \"Renat_{{$timestamp}}\", \"lastname\": \"Dasania_Lab\", \"totalprice\": 250, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2027-01-01\", \"checkout\": \"2027-01-05\"}, \"additionalneeds\": \"Breakfast\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Время ответа < 2000 мс\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Структура бронирования\", () => { const j=pm.response.json(); pm.expect(j).to.include.all.keys(\"firstname\", \"lastname\", \"totalprice\", \"bookingdates\"); });",
+                  "pm.test(\"Цена после PUT равна 250\", () => pm.expect(pm.response.json().totalprice).to.eql(250));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API09 — Частичное обновление PATCH",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/{{bookingId}}",
+            "description": "Частичное обновление PATCH. Тип: Позитивный. Входы: метод/путь и body запроса. Ожидаемый код: 200; время < 2000 мс; содержимое согласно проверкам Tests.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"additionalneeds\": \"Dinner\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Время ответа < 2000 мс\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Структура бронирования\", () => { const j=pm.response.json(); pm.expect(j).to.include.all.keys(\"firstname\", \"lastname\", \"totalprice\", \"bookingdates\"); });",
+                  "pm.test(\"PATCH сохранил Dinner\", () => pm.expect(pm.response.json().additionalneeds).to.eql(\"Dinner\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API10 — Чтение после обновлений",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/{{bookingId}}",
+            "description": "Чтение после обновлений. Тип: Позитивный. Входы: метод/путь и body запроса. Ожидаемый код: 200; время < 2000 мс; содержимое согласно проверкам Tests."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Время ответа < 2000 мс\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Структура бронирования\", () => { const j=pm.response.json(); pm.expect(j).to.include.all.keys(\"firstname\", \"lastname\", \"totalprice\", \"bookingdates\"); });",
+                  "pm.test(\"Цена после PUT равна 250\", () => pm.expect(pm.response.json().totalprice).to.eql(250));",
+                  "pm.test(\"PATCH сохранил Dinner\", () => pm.expect(pm.response.json().additionalneeds).to.eql(\"Dinner\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API11 — PUT без токена",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/{{bookingId}}",
+            "description": "PUT без токена. Тип: Негативный. Входы: метод/путь и body запроса. Ожидаемый код: 403; время < 2000 мс; содержимое согласно проверкам Tests.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"firstname\": \"Renat_{{$timestamp}}\", \"lastname\": \"Dasania_Lab\", \"totalprice\": 250, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2027-01-01\", \"checkout\": \"2027-01-05\"}, \"additionalneeds\": \"Breakfast\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"Время ответа < 2000 мс\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Ответ об ошибке не пустой\", () => pm.expect(pm.response.text().length).to.be.above(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API12 — PATCH с неверным токеном",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token=invalid-token"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/{{bookingId}}",
+            "description": "PATCH с неверным токеном. Тип: Негативный. Входы: метод/путь и body запроса. Ожидаемый код: 403; время < 2000 мс; содержимое согласно проверкам Tests.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"totalprice\": 1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"Время ответа < 2000 мс\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Ответ об ошибке не пустой\", () => pm.expect(pm.response.text().length).to.be.above(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API13 — Несуществующий ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/2147483647",
+            "description": "Несуществующий ID. Тип: Негативный. Входы: метод/путь и body запроса. Ожидаемый код: 404; время < 2000 мс; содержимое согласно проверкам Tests."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Время ответа < 2000 мс\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Ответ об ошибке не пустой\", () => pm.expect(pm.response.text().length).to.be.above(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API14 — Некорректный JSON",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking",
+            "description": "Некорректный JSON. Тип: Негативный. Входы: метод/путь и body запроса. Ожидаемый код: 400; время < 2000 мс; содержимое согласно проверкам Tests.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"firstname\":",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Время ответа < 2000 мс\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Ответ об ошибке не пустой\", () => pm.expect(pm.response.text().length).to.be.above(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API15 — Отсутствует обязательное поле",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking",
+            "description": "Отсутствует обязательное поле. Тип: Негативный. Входы: метод/путь и body запроса. Ожидаемый код: 400; время < 2000 мс; содержимое согласно проверкам Tests.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"firstname\": \"Renat_{{$timestamp}}\", \"lastname\": \"Dasania_Lab\", \"totalprice\": 120, \"depositpaid\": true, \"additionalneeds\": \"Breakfast\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Время ответа < 2000 мс\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Ответ об ошибке не пустой\", () => pm.expect(pm.response.text().length).to.be.above(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API16 — Неверный тип totalprice",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking",
+            "description": "Неверный тип totalprice. Тип: Негативный. Входы: метод/путь и body запроса. Ожидаемый код: 400; время < 2000 мс; содержимое согласно проверкам Tests.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"firstname\": \"Renat_{{$timestamp}}\", \"lastname\": \"Dasania_Lab\", \"totalprice\": \"wrong\", \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2027-01-01\", \"checkout\": \"2027-01-05\"}, \"additionalneeds\": \"Breakfast\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.unset(\"tempId\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Время ответа < 2000 мс\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Ответ об ошибке не пустой\", () => pm.expect(pm.response.text().length).to.be.above(0));",
+                  "try { const value=pm.response.json().bookingid; if(value !== undefined) pm.environment.set(\"tempId\", value); } catch(e) { console.log(\"Не удалось извлечь bookingid\"); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CLEAN16 — Удаление своего граничного бронирования",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/{{tempId}}",
+            "description": "Удаление своего граничного бронирования. Тип: Позитивный. Входы: метод/путь и body запроса. Ожидаемый код: 201; время < 2000 мс; содержимое согласно проверкам Tests."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.environment.get(\"tempId\")) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Время ответа < 2000 мс\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Ответ сервиса не пустой\", () => pm.expect(pm.response.text().length).to.be.above(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API17 — Пустое имя",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking",
+            "description": "Пустое имя. Тип: Граничный. Входы: метод/путь и body запроса. Ожидаемый код: 400; время < 2000 мс; содержимое согласно проверкам Tests.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"firstname\": \"\", \"lastname\": \"Dasania_Lab\", \"totalprice\": 120, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2027-01-01\", \"checkout\": \"2027-01-05\"}, \"additionalneeds\": \"Breakfast\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.unset(\"tempId\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Время ответа < 2000 мс\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Ответ об ошибке не пустой\", () => pm.expect(pm.response.text().length).to.be.above(0));",
+                  "try { const value=pm.response.json().bookingid; if(value !== undefined) pm.environment.set(\"tempId\", value); } catch(e) { console.log(\"Не удалось извлечь bookingid\"); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CLEAN17 — Удаление своего граничного бронирования",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/{{tempId}}",
+            "description": "Удаление своего граничного бронирования. Тип: Позитивный. Входы: метод/путь и body запроса. Ожидаемый код: 201; время < 2000 мс; содержимое согласно проверкам Tests."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.environment.get(\"tempId\")) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Время ответа < 2000 мс\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Ответ сервиса не пустой\", () => pm.expect(pm.response.text().length).to.be.above(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API18 — Имя из 1001 символа",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking",
+            "description": "Имя из 1001 символа. Тип: Граничный. Входы: метод/путь и body запроса. Ожидаемый код: 400; время < 2000 мс; содержимое согласно проверкам Tests.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"firstname\": \"RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR\", \"lastname\": \"Dasania_Lab\", \"totalprice\": 120, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2027-01-01\", \"checkout\": \"2027-01-05\"}, \"additionalneeds\": \"Breakfast\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.unset(\"tempId\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Время ответа < 2000 мс\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Ответ об ошибке не пустой\", () => pm.expect(pm.response.text().length).to.be.above(0));",
+                  "try { const value=pm.response.json().bookingid; if(value !== undefined) pm.environment.set(\"tempId\", value); } catch(e) { console.log(\"Не удалось извлечь bookingid\"); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CLEAN18 — Удаление своего граничного бронирования",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/{{tempId}}",
+            "description": "Удаление своего граничного бронирования. Тип: Позитивный. Входы: метод/путь и body запроса. Ожидаемый код: 201; время < 2000 мс; содержимое согласно проверкам Tests."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.environment.get(\"tempId\")) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Время ответа < 2000 мс\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Ответ сервиса не пустой\", () => pm.expect(pm.response.text().length).to.be.above(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API19 — Нулевая цена",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking",
+            "description": "Нулевая цена. Тип: Граничный. Входы: метод/путь и body запроса. Ожидаемый код: 200; время < 2000 мс; содержимое согласно проверкам Tests.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"firstname\": \"Renat_{{$timestamp}}\", \"lastname\": \"Dasania_Lab\", \"totalprice\": 0, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2027-01-01\", \"checkout\": \"2027-01-05\"}, \"additionalneeds\": \"Breakfast\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.unset(\"tempId\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Время ответа < 2000 мс\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Создан объект бронирования\", () => { const j=pm.response.json(); pm.expect(j.bookingid).to.be.a(\"number\"); pm.expect(j.booking).to.be.an(\"object\"); });",
+                  "try { const value=pm.response.json().bookingid; if(value !== undefined) pm.environment.set(\"tempId\", value); } catch(e) { console.log(\"Не удалось извлечь bookingid\"); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CLEAN19 — Удаление своего граничного бронирования",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/{{tempId}}",
+            "description": "Удаление своего граничного бронирования. Тип: Позитивный. Входы: метод/путь и body запроса. Ожидаемый код: 201; время < 2000 мс; содержимое согласно проверкам Tests."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.environment.get(\"tempId\")) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Время ответа < 2000 мс\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Ответ сервиса не пустой\", () => pm.expect(pm.response.text().length).to.be.above(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API20 — Отрицательная цена",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking",
+            "description": "Отрицательная цена. Тип: Граничный. Входы: метод/путь и body запроса. Ожидаемый код: 400; время < 2000 мс; содержимое согласно проверкам Tests.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"firstname\": \"Renat_{{$timestamp}}\", \"lastname\": \"Dasania_Lab\", \"totalprice\": -1, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2027-01-01\", \"checkout\": \"2027-01-05\"}, \"additionalneeds\": \"Breakfast\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.unset(\"tempId\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Время ответа < 2000 мс\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Ответ об ошибке не пустой\", () => pm.expect(pm.response.text().length).to.be.above(0));",
+                  "try { const value=pm.response.json().bookingid; if(value !== undefined) pm.environment.set(\"tempId\", value); } catch(e) { console.log(\"Не удалось извлечь bookingid\"); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CLEAN20 — Удаление своего граничного бронирования",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/{{tempId}}",
+            "description": "Удаление своего граничного бронирования. Тип: Позитивный. Входы: метод/путь и body запроса. Ожидаемый код: 201; время < 2000 мс; содержимое согласно проверкам Tests."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.environment.get(\"tempId\")) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Время ответа < 2000 мс\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Ответ сервиса не пустой\", () => pm.expect(pm.response.text().length).to.be.above(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API21 — Очень большая цена",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking",
+            "description": "Очень большая цена. Тип: Граничный. Входы: метод/путь и body запроса. Ожидаемый код: 200; время < 2000 мс; содержимое согласно проверкам Tests.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"firstname\": \"Renat_{{$timestamp}}\", \"lastname\": \"Dasania_Lab\", \"totalprice\": 2147483647, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2027-01-01\", \"checkout\": \"2027-01-05\"}, \"additionalneeds\": \"Breakfast\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.unset(\"tempId\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Время ответа < 2000 мс\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Создан объект бронирования\", () => { const j=pm.response.json(); pm.expect(j.bookingid).to.be.a(\"number\"); pm.expect(j.booking).to.be.an(\"object\"); });",
+                  "try { const value=pm.response.json().bookingid; if(value !== undefined) pm.environment.set(\"tempId\", value); } catch(e) { console.log(\"Не удалось извлечь bookingid\"); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CLEAN21 — Удаление своего граничного бронирования",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/{{tempId}}",
+            "description": "Удаление своего граничного бронирования. Тип: Позитивный. Входы: метод/путь и body запроса. Ожидаемый код: 201; время < 2000 мс; содержимое согласно проверкам Tests."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.environment.get(\"tempId\")) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Время ответа < 2000 мс\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Ответ сервиса не пустой\", () => pm.expect(pm.response.text().length).to.be.above(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API22 — Выезд раньше въезда",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking",
+            "description": "Выезд раньше въезда. Тип: Граничный. Входы: метод/путь и body запроса. Ожидаемый код: 400; время < 2000 мс; содержимое согласно проверкам Tests.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"firstname\": \"Renat_{{$timestamp}}\", \"lastname\": \"Dasania_Lab\", \"totalprice\": 120, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"2027-01-05\", \"checkout\": \"2027-01-01\"}, \"additionalneeds\": \"Breakfast\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.unset(\"tempId\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Время ответа < 2000 мс\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Ответ об ошибке не пустой\", () => pm.expect(pm.response.text().length).to.be.above(0));",
+                  "try { const value=pm.response.json().bookingid; if(value !== undefined) pm.environment.set(\"tempId\", value); } catch(e) { console.log(\"Не удалось извлечь bookingid\"); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CLEAN22 — Удаление своего граничного бронирования",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/{{tempId}}",
+            "description": "Удаление своего граничного бронирования. Тип: Позитивный. Входы: метод/путь и body запроса. Ожидаемый код: 201; время < 2000 мс; содержимое согласно проверкам Tests."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.environment.get(\"tempId\")) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Время ответа < 2000 мс\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Ответ сервиса не пустой\", () => pm.expect(pm.response.text().length).to.be.above(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API23 — Неверный формат даты",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking",
+            "description": "Неверный формат даты. Тип: Граничный. Входы: метод/путь и body запроса. Ожидаемый код: 400; время < 2000 мс; содержимое согласно проверкам Tests.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"firstname\": \"Renat_{{$timestamp}}\", \"lastname\": \"Dasania_Lab\", \"totalprice\": 120, \"depositpaid\": true, \"bookingdates\": {\"checkin\": \"not-a-date\", \"checkout\": \"2027-01-05\"}, \"additionalneeds\": \"Breakfast\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.unset(\"tempId\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Время ответа < 2000 мс\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Ответ об ошибке не пустой\", () => pm.expect(pm.response.text().length).to.be.above(0));",
+                  "try { const value=pm.response.json().bookingid; if(value !== undefined) pm.environment.set(\"tempId\", value); } catch(e) { console.log(\"Не удалось извлечь bookingid\"); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CLEAN23 — Удаление своего граничного бронирования",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/{{tempId}}",
+            "description": "Удаление своего граничного бронирования. Тип: Позитивный. Входы: метод/путь и body запроса. Ожидаемый код: 201; время < 2000 мс; содержимое согласно проверкам Tests."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.environment.get(\"tempId\")) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Время ответа < 2000 мс\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Ответ сервиса не пустой\", () => pm.expect(pm.response.text().length).to.be.above(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API24 — Удаление созданного бронирования",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/{{bookingId}}",
+            "description": "Удаление созданного бронирования. Тип: Позитивный. Входы: метод/путь и body запроса. Ожидаемый код: 201; время < 2000 мс; содержимое согласно проверкам Tests."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Время ответа < 2000 мс\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Ответ сервиса не пустой\", () => pm.expect(pm.response.text().length).to.be.above(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API25 — Чтение удалённого",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/{{bookingId}}",
+            "description": "Чтение удалённого. Тип: Негативный. Входы: метод/путь и body запроса. Ожидаемый код: 404; время < 2000 мс; содержимое согласно проверкам Tests."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Время ответа < 2000 мс\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Ответ об ошибке не пустой\", () => pm.expect(pm.response.text().length).to.be.above(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API26 — Неподдерживаемый метод",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/{{bookingId}}",
+            "description": "Проверка фактического ответа на неподдерживаемый маршрут; 405 предпочтительнее по REST. Тип: Негативный. Входы: метод/путь и body запроса. Ожидаемый код: 404; время < 2000 мс; содержимое согласно проверкам Tests."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Время ответа < 2000 мс\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Ответ об ошибке не пустой\", () => pm.expect(pm.response.text().length).to.be.above(0));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
