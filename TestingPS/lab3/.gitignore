@@ -1,0 +1,7 @@
+shop.sqlite3*
+reports/
+dist/
+build/
+*.egg-info/
+.ruff_cache/
+test-results/

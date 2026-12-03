@@ -1,0 +1,15 @@
+{% extends "store/base.html" %}
+{% block title %}Заказ № {{ order.pk }}{% endblock %}
+{% block content %}
+<section class="receipt">
+  <p class="folio">Переплёт · Заказ № {{ order.pk }}</p>
+  <h1>Заказ оформлен</h1>
+  <ul class="lines">
+    {% for line in order.lines.all %}
+    <li><h2>{{ line.title }}</h2><span>{{ line.quantity }} × {{ line.unit_price }} ₽</span></li>
+    {% endfor %}
+  </ul>
+  <p class="total">К оплате при получении <strong>{{ order.total }} ₽</strong></p>
+  <a href="{% url 'catalog' %}">Вернуться в каталог</a>
+</section>
+{% endblock %}

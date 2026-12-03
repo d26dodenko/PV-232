@@ -1,0 +1,25 @@
+{% extends "store/base.html" %}
+{% block content %}
+<h1>Печатные издания</h1>
+<form class="search" method="get" role="search">
+  <label for="query">Поиск по названию и автору</label>
+  <div><input type="search" id="query" name="q" value="{{ query }}"><button>Найти</button></div>
+</form>
+<section class="shelf" aria-label="Книги">
+  {% for book in books %}
+    <article aria-labelledby="title-{{ book.sku }}">
+      <p class="author">{{ book.author }}</p>
+      <h2 id="title-{{ book.sku }}">{{ book.title }}</h2>
+      <div class="buy"><span class="price">{{ book.price }} ₽</span>
+        {% if user.is_authenticated %}
+          <form action="{% url 'cart-add' book.sku %}" method="post">{% csrf_token %}<button>В корзину</button></form>
+        {% else %}
+          <a href="{% url 'login' %}">Войти для заказа</a>
+        {% endif %}
+      </div>
+    </article>
+  {% empty %}
+    <p>По вашему запросу книг не найдено.</p>
+  {% endfor %}
+</section>
+{% endblock %}

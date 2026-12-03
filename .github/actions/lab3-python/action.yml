@@ -1,0 +1,15 @@
+name: Python for the Pereplet store
+description: Set up Python and install the lab's test and build tools
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+      with:
+        python-version: "3.12"
+        cache: pip
+        cache-dependency-path: TestingPS/lab3/requirements-*.txt
+    - shell: bash
+      working-directory: TestingPS/lab3
+      run: |
+        python -m pip install -r requirements-dev.txt
+        mkdir -p reports

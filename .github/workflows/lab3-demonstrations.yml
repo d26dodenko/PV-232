@@ -1,0 +1,22 @@
+name: Pereplet quality gate demonstrations
+
+on:
+  push:
+    branches: [pismennyi_anton/all]
+    paths: [.github/workflows/lab3-demonstrations.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  demonstrate:
+    name: Demonstrate ${{ matrix.demo }}
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        demo: [unit, security, integration, coverage, e2e]
+    uses: ./.github/workflows/ci.yml
+    with:
+      demo: ${{ matrix.demo }}

@@ -1,0 +1,30 @@
+Локальные прогоны, 3 декабря 2026
+Darwin arm64, Python 3.12.12, Django 5.2.20, pytest 9.2.0, Playwright 1.65.3
+Сводка из JUnit XML, coverage.py JSON, Bandit JSON и pip-audit JSON.
+
+Установленная сборка pereplet-store 1.0.0
+all.xml: tests=49, failures=0, errors=0, skipped=0
+unit.xml: tests=27, failures=0, errors=0, skipped=0
+coverage-tests.xml: tests=43, failures=0, errors=0, skipped=0
+e2e.xml: tests=6, failures=0, errors=0, skipped=0
+coverage.py: 141/148 lines, 10/10 branches, total 95.57%
+Bandit HIGH: 0
+pip-audit: django==5.2.20, 0 advisories
+pip-audit: asgiref==3.13.0, 0 advisories
+pip-audit: sqlparse==0.6.1, 0 advisories
+
+Контрольные отказы в отдельных окружениях
+demo-unit.xml: tests=27, failures=1, errors=0, skipped=0
+  FAILED tests.unit.test_catalog::test_position_subtotal[quiet-water-1-640]
+  AssertionError: assert 641 == 640
+demo-integration.xml: tests=16, failures=1, errors=0, skipped=0
+  FAILED tests.integration.test_store::test_checkout_copies_prices_clears_only_own_cart
+  assert 1761 == 1760
+receipt-demo-unit-integration.xml: tests=43, failures=0, errors=0, skipped=0
+demo-e2e.xml: tests=6, failures=1, errors=0, skipped=0
+  FAILED tests.e2e.test_purchase::test_checkout[chromium]
+  AssertionError: Locator expected to have text '2 × 640 ₽'
+  Actual value: 1 × 640 ₽
+partial-tests.xml: tests=28, failures=0, errors=0, skipped=0
+coverage.py: 105/148 lines, 4/10 branches, total 68.99% (fail-under=80)
+pip-audit: pyyaml==5.3.1 — PYSEC-2021-142, CVE-2020-14343, GHSA-8q59-q68h-6hv4

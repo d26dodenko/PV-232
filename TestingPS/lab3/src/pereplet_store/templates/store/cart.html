@@ -1,0 +1,20 @@
+{% extends "store/base.html" %}
+{% block title %}Корзина{% endblock %}
+{% block content %}
+<h1>Корзина</h1>
+{% if positions %}
+  <ul class="lines">
+  {% for p in positions %}
+    <li>
+      <div><h2>{{ p.book.title }}</h2><p>{{ p.quantity }} × {{ p.book.price }} ₽</p></div>
+      <strong>{{ p.subtotal }} ₽</strong>
+      <form method="post" action="{% url 'cart-remove' p.book.sku %}">{% csrf_token %}<button class="quiet" aria-label="Убрать «{{ p.book.title }}»">Убрать</button></form>
+    </li>
+  {% endfor %}
+  </ul>
+  <p class="total">Итого <strong>{{ total }} ₽</strong></p>
+  <form method="post" action="{% url 'checkout' %}">{% csrf_token %}<button>Оформить заказ</button></form>
+{% else %}
+  <p>Корзина пуста.</p><a href="{% url 'catalog' %}">Перейти в каталог</a>
+{% endif %}
+{% endblock %}

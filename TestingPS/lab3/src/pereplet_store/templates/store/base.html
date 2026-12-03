@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Каталог{% endblock %} · Переплёт</title>
+  <style>{% include "store/print.css" %}</style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="{% url 'catalog' %}">Переплёт</a>
+    <nav aria-label="Навигация">
+      <a href="{% url 'catalog' %}">Каталог</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'cart' %}">Корзина</a><span class="reader">{{ user.username }}</span>
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="quiet">Выйти</button></form>
+      {% else %}
+        <a href="{% url 'login' %}">Войти</a><a href="{% url 'register' %}">Регистрация</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>
+    {% for message in messages %}<p role="status" class="notice">{{ message }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

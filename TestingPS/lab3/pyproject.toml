@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools==84.2.1", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pereplet-store"
+version = "1.0.0"
+description = "Учебная витрина печатных изданий «Переплёта»"
+requires-python = ">=3.12"
+dynamic = ["dependencies"]
+
+[project.scripts]
+pereplet-store = "pereplet_store.manage:main"
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements-runtime.txt"] }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pereplet_store = ["templates/store/*.html", "templates/store/*.css"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "pereplet_store.settings"
+testpaths = ["tests"]
+addopts = "--strict-markers"
+
+[tool.coverage.run]
+branch = true
+source = ["pereplet_store"]
+omit = ["*/migrations/*"]
+
+[tool.coverage.report]
+fail_under = 80
+precision = 2
+show_missing = true
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["**/migrations"]
+[tool.ruff.lint]
+extend-select = ["I"]
