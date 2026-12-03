@@ -10,3 +10,10 @@
 | Спецификация ПО | [№ 2. Требования и архитектура](Specification/lab2/README.md) | Платформа для публикации и чтения книг «Переплёт» |
 
 Команды из отчётов выполняются в каталоге соответствующей работы. Для общего запуска Python-тестов из корня нужен Python с pytest и Pygame. Команда — `python -m pytest -q`.
+
+## Доклады на 5 минут
+
+| Дисциплина | Тема | Материалы |
+|---|---|---|
+| Тестирование ПС | Антипаттерны автоматизации тестирования | [DOCX](TestingPS/reports/test-automation-antipatterns.docx), [Markdown](TestingPS/reports/test-automation-antipatterns.md) |
+| Спецификация ПО | Сервис-ориентированная архитектура и её отличие от микросервисов | [DOCX](Specification/reports/soa-and-microservices.docx), [Markdown](Specification/reports/soa-and-microservices.md) |
