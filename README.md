@@ -6,7 +6,7 @@
 |---|---|---|
 | Тестирование ПС | [№ 1. Модульное тестирование](TestingPS/lab1/README.md) | Расчёт стоимости запросов к модели в GameForge |
 | Тестирование ПС | [№ 2. Интеграционное и API-тестирование](TestingPS/lab2/README.md) | Проверка сервиса бронирования Restful-Booker в Postman |
-| Тестирование ПС | [№ 3. UI-тесты и CI/CD](TestingPS/lab3/README.md) | Учебная книжная витрина по каталогу «Переплёта». Тесты и сборка в GitHub Actions |
+| Тестирование ПС | [№ 3. UI-тесты и CI/CD](TestingPS/lab3/README.md) | Учебная книжная витрина по каталогу «Переплёта». [![CI лабораторной № 3](https://github.com/d26dodenko/PV-232/actions/workflows/ci.yml/badge.svg?branch=pismennyi_anton%2Fall&event=push)](https://github.com/d26dodenko/PV-232/actions/workflows/ci.yml?query=branch%3Apismennyi_anton%2Fall+event%3Apush) |
 | Спецификация ПО | [№ 1. Оценка качества ПО](Specification/lab1/README.md) | Игра «Морской бой» на Python и Pygame |
 | Спецификация ПО | [№ 2. Требования и архитектура](Specification/lab2/README.md) | Платформа для публикации и чтения книг «Переплёт» |
 
