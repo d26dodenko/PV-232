@@ -1,0 +1,26 @@
+{
+  "name": "bruno-records",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "api": "node server/start.js",
+    "build": "vite build",
+    "lint": "eslint .",
+    "test:unit": "node --test tests/unit/*.test.js",
+    "test:integration": "node --test tests/integration/*.test.js",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=server/app.js --test-coverage-include=server/domain.js --test-coverage-lines=80 tests/unit/*.test.js tests/integration/*.test.js",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "vue": "^3.5.44",
+    "vue-router": "^4.6.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@vitejs/plugin-vue": "^6.0.10",
+    "eslint": "10.17.0",
+    "vite": "^8.3.6"
+  }
+}

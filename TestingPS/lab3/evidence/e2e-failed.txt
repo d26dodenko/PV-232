@@ -1,0 +1,60 @@
+
+> bruno-records@0.0.0 test:e2e
+> playwright test
+
+
+Running 3 tests using 1 worker
+
+(node:3596) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\shop.spec.js:8:1 › регистрация, выход и повторный вход (1.1s)
+  ok 2 tests\e2e\shop.spec.js:22:1 › поиск показывает нужную пластинку или сообщение об отсутствии результатов (343ms)
+  x  3 tests\e2e\shop.spec.js:35:1 › добавление пластинки в корзину и оформление заказа (1.9s)
+
+
+  1) tests\e2e\shop.spec.js:35:1 › добавление пластинки в корзину и оформление заказа ──────────────
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByRole('heading', { name: /^Заказ №\d+ оформлен$/ })
+    Expected: "Заказ не оформлен"
+    Received: "Заказ №1 оформлен"
+    Timeout:  1000ms
+
+    Call log:
+      - Expect "toHaveText" getByRole('heading', { name: /^Заказ №\d+ оформлен$/ }) with timeout 1000ms
+      - waiting for getByRole('heading', { name: /^Заказ №\d+ оформлен$/ })
+        11 × locator resolved to <h1 data-v-a5fd25ed="">Заказ №1 оформлен</h1>
+           - unexpected value "Заказ №1 оформлен"
+
+
+      56 |   await testInfo.attach('Оформленный заказ', { path: receiptImage, contentType: 'image/png' })
+      57 |   if (process.env.SHOP_DEMO === 'e2e') {
+    > 58 |     await expect(checkout.receipt).toHaveText('Заказ не оформлен', { timeout: 1000 })
+         |                                    ^
+      59 |   }
+      60 |   await shop.logout()
+      61 |   await expect(shop.authLink).toBeVisible()
+        at C:\Users\Burcevi\Documents\Codex\2026-12-17\c-users-burcevi-desktop-pv-232\work\lab3\tests\e2e\shop.spec.js:58:36
+
+    attachment #1: Оформленный заказ (image/png) ───────────────────────────────────────────────────
+    test-results\shop-добавление-пластинки-в-корзину-и-оформление-заказа\attachments\Оформленный-заказ-7f435fe52f841599e2de88be93211e5c0624b462.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\shop-добавление-пластинки-в-корзину-и-оформление-заказа\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\shop-добавление-пластинки-в-корзину-и-оформление-заказа\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\shop-добавление-пластинки-в-корзину-и-оформление-заказа\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\shop-добавление-пластинки-в-корзину-и-оформление-заказа\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\shop.spec.js:35:1 › добавление пластинки в корзину и оформление заказа ───────────────
+  2 passed (4.5s)

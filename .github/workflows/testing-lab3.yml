@@ -1,0 +1,169 @@
+name: TestingPS Lab 3
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      demo:
+        description: "Demonstration case"
+        required: true
+        type: choice
+        default: normal
+        options: [normal, unit, coverage, security, e2e]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+    working-directory: TestingPS/lab3
+
+env:
+  SHOP_DEMO: ${{ inputs.demo || 'normal' }}
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26.13.0'
+          cache: npm
+          cache-dependency-path: TestingPS/lab3/package-lock.json
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Unit tests
+        run: |
+          mkdir -p reports
+          npm run test:unit | tee reports/unit.txt
+          if [[ "$SHOP_DEMO" == unit ]]; then
+            node --test tests/demo/unit-fail.js | tee reports/unit-demo.txt
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unit-results
+          path: TestingPS/lab3/reports/
+
+  integration:
+    needs: unit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26.13.0'
+          cache: npm
+          cache-dependency-path: TestingPS/lab3/package-lock.json
+      - run: npm ci
+      - name: Integration tests
+        run: |
+          mkdir -p reports
+          npm run test:integration | tee reports/integration.txt
+      - name: Server line coverage ≥ 80%
+        run: |
+          if [[ "$SHOP_DEMO" == coverage ]]; then
+            node --test --experimental-test-coverage --test-coverage-include=server/domain.js \
+              --test-coverage-lines=80 --test-name-pattern=поиск tests/unit/domain.test.js | tee reports/coverage.txt
+          else
+            npm run test:coverage | tee reports/coverage.txt
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integration-and-coverage
+          path: TestingPS/lab3/reports/
+
+  security:
+    needs: integration
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26.13.0'
+          cache: npm
+          cache-dependency-path: TestingPS/lab3/package-lock.json
+      - run: npm ci
+      - name: Reject critical npm advisories
+        run: |
+          mkdir -p reports
+          if [[ "$SHOP_DEMO" == security ]]; then
+            cp tests/demo/audit-critical.json reports/audit.json
+          else
+            audit_status=0
+            npm audit --json --audit-level=critical > reports/audit.json || audit_status=$?
+            if (( audit_status > 1 )); then exit "$audit_status"; fi
+          fi
+          node scripts/security-gate.js reports/audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: npm-audit
+          path: TestingPS/lab3/reports/audit.json
+
+  e2e:
+    needs: security
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26.13.0'
+          cache: npm
+          cache-dependency-path: TestingPS/lab3/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-results
+          path: |
+            TestingPS/lab3/playwright-report/
+            TestingPS/lab3/test-results/
+
+  build:
+    needs: e2e
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26.13.0'
+          cache: npm
+          cache-dependency-path: TestingPS/lab3/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bruno-records-build
+          path: TestingPS/lab3/dist/
+
+  required:
+    name: Lab 3 required checks
+    if: always()
+    needs: [unit, integration, security, e2e, build]
+    runs-on: ubuntu-latest
+    env:
+      UNIT: ${{ needs.unit.result }}
+      INTEGRATION: ${{ needs.integration.result }}
+      SECURITY: ${{ needs.security.result }}
+      E2E: ${{ needs.e2e.result }}
+      BUILD: ${{ needs.build.result }}
+    steps:
+      - name: Require a successful build and all quality gates
+        working-directory: .
+        run: |
+          {
+            printf '### Lab 3 (%s)\n\n' "$SHOP_DEMO"
+            printf '| Unit | Integration | Security | E2E | Build |\n|---|---|---|---|---|\n'
+            printf '| %s | %s | %s | %s | %s |\n' "$UNIT" "$INTEGRATION" "$SECURITY" "$E2E" "$BUILD"
+            printf '\n[CI status badge](%s/%s/actions/workflows/testing-lab3.yml/badge.svg?branch=main)\n' \
+              "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY"
+          } >> "$GITHUB_STEP_SUMMARY"
+          [[ "$UNIT $INTEGRATION $SECURITY $E2E $BUILD" == 'success success success success success' ]]

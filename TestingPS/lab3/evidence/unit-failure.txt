@@ -1,0 +1,30 @@
+✖ демонстрация quality gate: заведомо неверная ожидаемая цена (1.4198ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 62.6763
+
+✖ failing tests:
+
+test at tests\demo\unit-fail.js:5:1
+✖ демонстрация quality gate: заведомо неверная ожидаемая цена (1.4198ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  4500 !== 1
+  
+      at TestContext.<anonymous> (file:///C:/Users/Burcevi/Documents/Codex/2026-12-17/c-users-burcevi-desktop-pv-232/work/lab3/tests/demo/unit-fail.js:7:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 4500,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
