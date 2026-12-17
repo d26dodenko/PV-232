@@ -1,0 +1,99 @@
+name: CI Pipeline with Quality Gates
+
+on:
+push:
+branches: [ main ]
+pull_request:
+branches: [ main ]
+
+jobs:
+lint-and-security:
+name: Lint & Security Scan
+runs-on: ubuntu-latest
+steps:
+- name: Checkout code
+uses: actions/checkout@v4
+
+  - name: Set up Python
+    uses: actions/setup-python@v5
+    with:
+      python-version: "3.11"
+
+  - name: Install tools
+    run: pip install flake8 bandit safety
+
+  - name: Run Flake8 (Linter)
+    run: flake8 . --max-line-length=120
+
+  - name: Run Bandit (Security SAST)
+    run: bandit -r . -ll
+
+  - name: Run Safety (Dependency Check)
+    run: safety check -r requirements.txt
+
+
+unit-tests:
+name: Unit Tests & Coverage Gate
+runs-on: ubuntu-latest
+steps:
+- name: Checkout code
+uses: actions/checkout@v4
+
+  - name: Set up Python
+    uses: actions/setup-python@v5
+    with:
+      python-version: "3.11"
+
+  - name: Install dependencies
+    run: pip install -r requirements.txt pytest pytest-cov
+
+  - name: Run Unit Tests with Coverage Gate (>=80%)
+    run: pytest tests/unit --cov=. --cov-report=html --cov-fail-under=80
+
+  - name: Upload Coverage Report
+    if: always()
+    uses: actions/upload-artifact@v4
+    with:
+      name: coverage-report
+      path: htmlcov/
+
+
+build:
+name: Build Application
+needs: [lint-and-security, unit-tests]
+runs-on: ubuntu-latest
+steps:
+- name: Checkout code
+uses: actions/checkout@v4
+
+  - name: Build step
+    run: echo "Build successful! All quality gates passed."
+
+
+e2e-tests:
+name: E2E Playwright Tests
+needs: build
+runs-on: ubuntu-latest
+steps:
+- name: Checkout code
+uses: actions/checkout@v4
+
+  - name: Set up Python
+    uses: actions/setup-python@v5
+    with:
+      python-version: "3.11"
+
+  - name: Install Playwright and dependencies
+    run: |
+      pip install -r requirements.txt pytest playwright pytest-html
+      playwright install --with-deps chromium
+
+  - name: Run E2E Tests
+    run: pytest tests/e2e --html=playwright-report.html --self-contained-html
+
+  - name: Upload Playwright Report
+    if: always()
+    uses: actions/upload-artifact@v4
+    with:
+      name: playwright-report
+      path: playwright-report.html
