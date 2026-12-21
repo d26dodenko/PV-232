@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/booking/{{bookingId}}"
+method: GET
+headers:
+  Content-Type: application/json
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Бронирование найдено", () => pm.response.to.have.status(200));
+      pm.test("Есть имя гостя", () => pm.expect(pm.response.json()).to.have.property("firstname"));
+      pm.test("ID из окружения используется", () => pm.expect(pm.environment.get("bookingId")).to.exist);
+      pm.test("Время ответа менее 2 секунд", () => pm.expect(pm.response.responseTime).to.be.below(2000));
+      pm.test("Получен HTTP-ответ", () => pm.expect(pm.response.code).to.be.within(100, 599));
+    language: text/javascript
+order: 3000

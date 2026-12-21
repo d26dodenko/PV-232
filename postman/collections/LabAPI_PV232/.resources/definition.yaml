@@ -1,0 +1,4 @@
+$kind: collection
+description: "Учебная коллекция Restful Booker API. Запускать сверху вниз: auth → booking flow → health."
+variables:
+  baseUrl: https://restful-booker.herokuapp.com

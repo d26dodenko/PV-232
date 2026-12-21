@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/booking"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{ "firstname": "Alex", '
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Сервис отклонил некорректный JSON", () => pm.expect(pm.response.code).to.be.oneOf([400, 500]));
+      pm.test("Время ответа менее 2 секунд", () => pm.expect(pm.response.responseTime).to.be.below(2000));
+      pm.test("Получен HTTP-ответ", () => pm.expect(pm.response.code).to.be.within(100, 599));
+      pm.test("Получен текстовый ответ", () => pm.expect(pm.response.text()).to.be.a("string"));
+    language: text/javascript
+order: 11000

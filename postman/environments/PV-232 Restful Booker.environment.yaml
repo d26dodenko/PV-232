@@ -1,0 +1,10 @@
+name: PV-232 Restful Booker
+values:
+  - key: baseUrl
+    value: 'https://restful-booker.herokuapp.com'
+  - key: token
+    value: ''
+  - key: bookingId
+    value: ''
+  - key: invalidBookingId
+    value: '99999999'

@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{baseUrl}}/booking/{{bookingId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+  Cookie: token=invalid_token
+body:
+  type: json
+  content: |-
+    {
+      "firstname": "Alex",
+      "lastname": "Morgan",
+      "totalprice": 100,
+      "depositpaid": false,
+      "bookingdates": {
+        "checkin": "2027-04-10",
+        "checkout": "2027-04-12"
+      }
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Запрос с неверным токеном отклонён", () => pm.expect(pm.response.code).to.be.oneOf([401, 403]));
+      pm.test("Время ответа менее 2 секунд", () => pm.expect(pm.response.responseTime).to.be.below(2000));
+      pm.test("Получен HTTP-ответ", () => pm.expect(pm.response.code).to.be.within(100, 599));
+    language: text/javascript
+order: 10000

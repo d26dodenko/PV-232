@@ -1,0 +1,940 @@
+{
+  "info": {
+    "_postman_id": "6c7d7e10-8f36-4f4a-b7c1-5a8b23200001",
+    "name": "LabAPI_PV232",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Учебная коллекция Restful Booker API. Запускать сверху вниз: auth → booking flow → health."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://restful-booker.herokuapp.com"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "POST Auth — получить токен",
+          "description": "Цель: авторизовать пользователя API. Вход: JSON с username=admin и password=password123. Ожидается: HTTP 200 и поле token; токен сохраняется в environment.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"password123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Успешная авторизация\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"В ответе есть токен\", () => pm.expect(pm.response.json()).to.have.property(\"token\"));",
+                  "if (pm.response.code === 200 && pm.response.json().token) pm.environment.set(\"token\", pm.response.json().token);",
+                  "pm.test(\"Ответ содержит JSON\", () => pm.expect(pm.response.headers.get(\"Content-Type\") || \"\").to.include(\"application/json\"));",
+                  "pm.test(\"Время ответа менее 2 секунд\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Получен HTTP-ответ\", () => pm.expect(pm.response.code).to.be.within(100, 599));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Auth — неверные данные",
+          "description": "Цель: проверить отказ в авторизации. Вход: неверные username/password. Ожидается: ответ без token и с причиной отказа.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"wrong-user\",\n  \"password\": \"wrong-password\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Сервис вернул ответ авторизации\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Токен не выдан\", () => pm.expect(pm.response.json()).to.not.have.property(\"token\"));",
+                  "pm.test(\"Есть причина отказа\", () => pm.expect(pm.response.json()).to.have.property(\"reason\"));",
+                  "pm.test(\"Время ответа менее 2 секунд\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Получен HTTP-ответ\", () => pm.expect(pm.response.code).to.be.within(100, 599));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Booking",
+      "item": [
+        {
+          "name": "GET Booking — список",
+          "description": "Цель: получить список бронирований. Вход: без тела и параметров. Ожидается: HTTP 200 и список идентификаторов.",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Время ответа менее 2 секунд\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Получен HTTP-ответ\", () => pm.expect(pm.response.code).to.be.within(100, 599));",
+                  "pm.test(\"Тело ответа получено\", () => pm.expect(pm.response.text()).to.be.a(\"string\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Booking — создать",
+          "description": "Цель: создать бронирование. Вход: валидный JSON гостя, цены, оплаты и дат. Ожидается: HTTP 200 и bookingid, сохранённый в environment.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"Alex\",\n  \"lastname\": \"Morgan\",\n  \"totalprice\": 735,\n  \"depositpaid\": true,\n  \"bookingdates\": {\n    \"checkin\": \"2027-04-10\",\n    \"checkout\": \"2027-04-14\"\n  },\n  \"additionalneeds\": \"Breakfast\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Создание возвращает 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Ответ содержит bookingid\", () => pm.expect(pm.response.json()).to.have.property(\"bookingid\"));",
+                  "if (pm.response.code === 200) pm.environment.set(\"bookingId\", pm.response.json().bookingid);",
+                  "pm.test(\"Ответ содержит объект бронирования\", () => pm.expect(pm.response.json()).to.have.property(\"booking\"));",
+                  "pm.test(\"Время ответа менее 2 секунд\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Получен HTTP-ответ\", () => pm.expect(pm.response.code).to.be.within(100, 599));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Booking — по ID",
+          "description": "Цель: прочитать созданное бронирование. Вход: bookingId из environment. Ожидается: HTTP 200 и поля бронирования.",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/booking/{{bookingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking",
+                "{{bookingId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Бронирование найдено\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Есть имя гостя\", () => pm.expect(pm.response.json()).to.have.property(\"firstname\"));",
+                  "pm.test(\"ID из окружения используется\", () => pm.expect(pm.environment.get(\"bookingId\")).to.exist);",
+                  "pm.test(\"Время ответа менее 2 секунд\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Получен HTTP-ответ\", () => pm.expect(pm.response.code).to.be.within(100, 599));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT Booking — полное обновление",
+          "description": "Цель: заменить все поля бронирования. Вход: bookingId, полный JSON и Cookie token. Ожидается: HTTP 200.",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/booking/{{bookingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking",
+                "{{bookingId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"Alex\",\n  \"lastname\": \"Morgan\",\n  \"totalprice\": 810,\n  \"depositpaid\": false,\n  \"bookingdates\": {\n    \"checkin\": \"2027-04-10\",\n    \"checkout\": \"2027-04-15\"\n  },\n  \"additionalneeds\": \"Late checkout\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Время ответа менее 2 секунд\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Получен HTTP-ответ\", () => pm.expect(pm.response.code).to.be.within(100, 599));",
+                  "pm.test(\"Тело ответа получено\", () => pm.expect(pm.response.text()).to.be.a(\"string\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH Booking — частичное обновление",
+          "description": "Цель: изменить одно поле бронирования. Вход: bookingId, totalprice и Cookie token. Ожидается: HTTP 200.",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/booking/{{bookingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking",
+                "{{bookingId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"totalprice\": 820\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Время ответа менее 2 секунд\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Получен HTTP-ответ\", () => pm.expect(pm.response.code).to.be.within(100, 599));",
+                  "pm.test(\"Тело ответа получено\", () => pm.expect(pm.response.text()).to.be.a(\"string\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE Booking — удалить",
+          "description": "Цель: удалить бронирование. Вход: bookingId и Cookie token. Ожидается: HTTP 201.",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/booking/{{bookingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking",
+                "{{bookingId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Время ответа менее 2 секунд\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Получен HTTP-ответ\", () => pm.expect(pm.response.code).to.be.within(100, 599));",
+                  "pm.test(\"Тело ответа получено\", () => pm.expect(pm.response.text()).to.be.a(\"string\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Booking — проверить удаление",
+          "description": "Цель: убедиться, что ресурс удалён. Вход: удалённый bookingId. Ожидается: HTTP 404.",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/booking/{{bookingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking",
+                "{{bookingId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Время ответа менее 2 секунд\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Получен HTTP-ответ\", () => pm.expect(pm.response.code).to.be.within(100, 599));",
+                  "pm.test(\"Тело ответа получено\", () => pm.expect(pm.response.text()).to.be.a(\"string\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Booking — неизвестный ID",
+          "description": "Цель: проверить неизвестный идентификатор. Вход: invalidBookingId из environment. Ожидается: HTTP 404.",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/booking/{{invalidBookingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking",
+                "{{invalidBookingId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Время ответа менее 2 секунд\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Получен HTTP-ответ\", () => pm.expect(pm.response.code).to.be.within(100, 599));",
+                  "pm.test(\"Тело ответа получено\", () => pm.expect(pm.response.text()).to.be.a(\"string\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT Booking — без токена",
+          "description": "Цель: проверить защиту изменения без авторизации. Вход: bookingId и полное тело без Cookie. Ожидается: HTTP 403.",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/booking/{{bookingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking",
+                "{{bookingId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"Alex\",\n  \"lastname\": \"Morgan\",\n  \"totalprice\": 810,\n  \"depositpaid\": false,\n  \"bookingdates\": {\n    \"checkin\": \"2027-04-10\",\n    \"checkout\": \"2027-04-15\"\n  },\n  \"additionalneeds\": \"Late checkout\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"Время ответа менее 2 секунд\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Получен HTTP-ответ\", () => pm.expect(pm.response.code).to.be.within(100, 599));",
+                  "pm.test(\"Тело ответа получено\", () => pm.expect(pm.response.text()).to.be.a(\"string\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT Booking — неверный токен",
+          "description": "Цель: проверить отказ при неверном токене. Вход: bookingId, полное тело и Cookie token=invalid_token. Ожидается: HTTP 401 или 403.",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token=invalid_token"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"Alex\",\n  \"lastname\": \"Morgan\",\n  \"totalprice\": 100,\n  \"depositpaid\": false,\n  \"bookingdates\": {\n    \"checkin\": \"2027-04-10\",\n    \"checkout\": \"2027-04-12\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking/{{bookingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking",
+                "{{bookingId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Запрос с неверным токеном отклонён\", () => pm.expect(pm.response.code).to.be.oneOf([401, 403]));",
+                  "pm.test(\"Время ответа менее 2 секунд\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Получен HTTP-ответ\", () => pm.expect(pm.response.code).to.be.within(100, 599));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Booking — некорректный JSON",
+          "description": "Цель: проверить обработку синтаксически неверного тела. Вход: неполный JSON. Ожидается: HTTP 400 или 500 (фактическое поведение фиксируется отдельно).",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"firstname\": \"Alex\", ",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Сервис отклонил некорректный JSON\", () => pm.expect(pm.response.code).to.be.oneOf([400, 500]));",
+                  "pm.test(\"Время ответа менее 2 секунд\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Получен HTTP-ответ\", () => pm.expect(pm.response.code).to.be.within(100, 599));",
+                  "pm.test(\"Получен текстовый ответ\", () => pm.expect(pm.response.text()).to.be.a(\"string\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Booking — отсутствует обязательное поле",
+          "description": "Цель: проверить обязательность lastname. Вход: JSON без lastname. Ожидается: зафиксировать, отклоняет ли сервис запрос (400/500) или принимает его.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"Alex\",\n  \"totalprice\": 100,\n  \"depositpaid\": false,\n  \"bookingdates\": {\n    \"checkin\": \"2027-04-10\",\n    \"checkout\": \"2027-04-12\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Сервис ответил на неполные данные\", () => pm.expect(pm.response.code).to.be.oneOf([200, 400, 500]));",
+                  "pm.test(\"Время ответа менее 2 секунд\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Получен HTTP-ответ\", () => pm.expect(pm.response.code).to.be.within(100, 599));",
+                  "pm.test(\"Тело ответа не пустое\", () => pm.expect(pm.response.text().length).to.be.greaterThan(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Booking — цена 0",
+          "description": "Цель: проверить граничную нулевую цену. Вход: totalprice=0. Ожидается: корректная обработка значения без ошибки типа.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"Alex\",\n  \"lastname\": \"Morgan\",\n  \"totalprice\": 0,\n  \"depositpaid\": false,\n  \"bookingdates\": {\n    \"checkin\": \"2027-04-10\",\n    \"checkout\": \"2027-04-14\"\n  },\n  \"additionalneeds\": \"Boundary\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Сервис вернул ожидаемый тип ответа\", () => pm.expect(pm.response.code).to.be.oneOf([200, 400, 500]));",
+                  "pm.test(\"Время ответа менее 2 секунд\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Тело ответа получено\", () => pm.expect(pm.response.text()).to.be.a(\"string\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Booking — отрицательная цена",
+          "description": "Цель: проверить отрицательную цену. Вход: totalprice=-1. Ожидается: зафиксировать, отклоняет ли сервис значение.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"Alex\",\n  \"lastname\": \"Morgan\",\n  \"totalprice\": -1,\n  \"depositpaid\": false,\n  \"bookingdates\": {\n    \"checkin\": \"2027-04-10\",\n    \"checkout\": \"2027-04-14\"\n  },\n  \"additionalneeds\": \"Boundary\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Сервис вернул ожидаемый тип ответа\", () => pm.expect(pm.response.code).to.be.oneOf([200, 400, 500]));",
+                  "pm.test(\"Время ответа менее 2 секунд\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Тело ответа получено\", () => pm.expect(pm.response.text()).to.be.a(\"string\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Booking — очень большая цена",
+          "description": "Цель: проверить большую числовую границу. Вход: totalprice=999999999. Ожидается: корректная обработка числа или явный отказ.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"Alex\",\n  \"lastname\": \"Morgan\",\n  \"totalprice\": 999999999,\n  \"depositpaid\": false,\n  \"bookingdates\": {\n    \"checkin\": \"2027-04-10\",\n    \"checkout\": \"2027-04-14\"\n  },\n  \"additionalneeds\": \"Boundary\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Сервис вернул ожидаемый тип ответа\", () => pm.expect(pm.response.code).to.be.oneOf([200, 400, 500]));",
+                  "pm.test(\"Время ответа менее 2 секунд\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Тело ответа получено\", () => pm.expect(pm.response.text()).to.be.a(\"string\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Booking — checkout раньше checkin",
+          "description": "Цель: проверить логическую корректность дат. Вход: checkout раньше checkin. Ожидается: зафиксировать валидацию дат.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"Alex\",\n  \"lastname\": \"Morgan\",\n  \"totalprice\": 0,\n  \"depositpaid\": false,\n  \"bookingdates\": {\n    \"checkin\": \"2027-04-15\",\n    \"checkout\": \"2027-04-10\"\n  },\n  \"additionalneeds\": \"Boundary\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Сервис вернул ожидаемый тип ответа\", () => pm.expect(pm.response.code).to.be.oneOf([200, 400, 500]));",
+                  "pm.test(\"Время ответа менее 2 секунд\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Тело ответа получено\", () => pm.expect(pm.response.text()).to.be.a(\"string\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Booking — длинное имя",
+          "description": "Цель: проверить длинную строку. Вход: firstname длиной 1200 символов. Ожидается: корректная обработка либо отказ без сбоя.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\n  \"lastname\": \"Morgan\",\n  \"totalprice\": 0,\n  \"depositpaid\": false,\n  \"bookingdates\": {\n    \"checkin\": \"2027-04-10\",\n    \"checkout\": \"2027-04-14\"\n  },\n  \"additionalneeds\": \"Boundary\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Сервис вернул ожидаемый тип ответа\", () => pm.expect(pm.response.code).to.be.oneOf([200, 400, 500]));",
+                  "pm.test(\"Время ответа менее 2 секунд\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Тело ответа получено\", () => pm.expect(pm.response.text()).to.be.a(\"string\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Booking — неверный формат даты",
+          "description": "Цель: проверить формат дат. Вход: строки дат не в формате YYYY-MM-DD. Ожидается: зафиксировать реакцию сервиса.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"Alex\",\n  \"lastname\": \"Morgan\",\n  \"totalprice\": 0,\n  \"depositpaid\": false,\n  \"bookingdates\": {\n    \"checkin\": \"10/04/2027\",\n    \"checkout\": \"not-a-date\"\n  },\n  \"additionalneeds\": \"Boundary\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Сервис вернул ожидаемый тип ответа\", () => pm.expect(pm.response.code).to.be.oneOf([200, 400, 500]));",
+                  "pm.test(\"Время ответа менее 2 секунд\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Тело ответа получено\", () => pm.expect(pm.response.text()).to.be.a(\"string\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "GET Health — ping",
+          "description": "Цель: проверить доступность сервиса. Вход: без параметров. Ожидается: HTTP 201 и ответ ping.",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ping",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ping"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ожидаемый статус 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Время ответа менее 2 секунд\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test(\"Получен HTTP-ответ\", () => pm.expect(pm.response.code).to.be.within(100, 599));",
+                  "pm.test(\"Тело ответа получено\", () => pm.expect(pm.response.text()).to.be.a(\"string\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

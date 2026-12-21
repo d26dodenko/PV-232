@@ -1,0 +1,29 @@
+$kind: http-request
+url: "{{baseUrl}}/booking/{{bookingId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+  Cookie: token={{token}}
+body:
+  type: json
+  content: |-
+    {
+      "firstname": "Alex",
+      "lastname": "Morgan",
+      "totalprice": 810,
+      "depositpaid": false,
+      "bookingdates": {
+        "checkin": "2027-04-10",
+        "checkout": "2027-04-15"
+      },
+      "additionalneeds": "Late checkout"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Ожидаемый статус 200", () => pm.response.to.have.status(200));
+      pm.test("Время ответа менее 2 секунд", () => pm.expect(pm.response.responseTime).to.be.below(2000));
+      pm.test("Получен HTTP-ответ", () => pm.expect(pm.response.code).to.be.within(100, 599));
+      pm.test("Тело ответа получено", () => pm.expect(pm.response.text()).to.be.a("string"));
+    language: text/javascript
+order: 4000

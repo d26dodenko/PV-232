@@ -1,0 +1,30 @@
+$kind: http-request
+url: "{{baseUrl}}/booking"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "firstname": "Alex",
+      "lastname": "Morgan",
+      "totalprice": 735,
+      "depositpaid": true,
+      "bookingdates": {
+        "checkin": "2027-04-10",
+        "checkout": "2027-04-14"
+      },
+      "additionalneeds": "Breakfast"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Создание возвращает 200", () => pm.response.to.have.status(200));
+      pm.test("Ответ содержит bookingid", () => pm.expect(pm.response.json()).to.have.property("bookingid"));
+      if (pm.response.code === 200) pm.environment.set("bookingId", pm.response.json().bookingid);
+      pm.test("Ответ содержит объект бронирования", () => pm.expect(pm.response.json()).to.have.property("booking"));
+      pm.test("Время ответа менее 2 секунд", () => pm.expect(pm.response.responseTime).to.be.below(2000));
+      pm.test("Получен HTTP-ответ", () => pm.expect(pm.response.code).to.be.within(100, 599));
+    language: text/javascript
+order: 2000

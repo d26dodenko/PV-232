@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{baseUrl}}/booking"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "firstname": "Alex",
+      "lastname": "Morgan",
+      "totalprice": 0,
+      "depositpaid": false,
+      "bookingdates": {
+        "checkin": "2027-04-15",
+        "checkout": "2027-04-10"
+      },
+      "additionalneeds": "Boundary"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Сервис вернул ожидаемый тип ответа", () => pm.expect(pm.response.code).to.be.oneOf([200, 400, 500]));
+      pm.test("Время ответа менее 2 секунд", () => pm.expect(pm.response.responseTime).to.be.below(2000));
+      pm.test("Тело ответа получено", () => pm.expect(pm.response.text()).to.be.a("string"));
+    language: text/javascript
+order: 16000
