@@ -1,0 +1,217 @@
+
+name: CI — Lab 3
+
+on:
+  push:
+    branches:
+      - "**"
+    paths:
+      - "TestingPS/Laba-3/**"
+      - ".github/workflows/ci.yml"
+
+  pull_request:
+    branches:
+      - "**"
+    paths:
+      - "TestingPS/Laba-3/**"
+      - ".github/workflows/ci.yml"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: TestingPS/Laba-3
+
+jobs:
+  lint:
+    name: Lint (Ruff)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: TestingPS/Laba-3/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Ruff
+        run: ruff check pages tests
+
+  unit:
+    name: Unit tests + coverage gate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: TestingPS/Laba-3/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run unit tests (coverage >= 80%)
+        run: |
+          python -m pytest tests/unit \
+            --cov=pages \
+            --cov-branch \
+            --cov-report=term-missing \
+            --cov-report=xml:coverage.xml \
+            --cov-report=html:htmlcov \
+            --junitxml=junit-unit.xml
+
+      - name: Upload unit test and coverage reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-and-coverage-reports
+          path: |
+            TestingPS/Laba-3/coverage.xml
+            TestingPS/Laba-3/junit-unit.xml
+            TestingPS/Laba-3/htmlcov/
+          if-no-files-found: ignore
+
+  security:
+    name: Security audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: TestingPS/Laba-3/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Bandit security scan
+        run: bandit -r pages tests -ll
+
+      - name: Dependency vulnerability scan
+        run: pip-audit -r requirements.txt
+
+  build:
+    name: Build gate
+    runs-on: ubuntu-latest
+    needs:
+      - lint
+      - unit
+      - security
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate Python sources
+        run: python -m compileall -q pages tests
+
+      - name: Build gate passed
+        run: echo "Build validation passed."
+
+  integration:
+    name: Integration tests
+    runs-on: ubuntu-latest
+    needs:
+      - build
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: TestingPS/Laba-3/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run integration tests
+        env:
+          BASE_URL: https://automationexercise.com
+        run: |
+          python -m pytest tests/integration -m external -v \
+            --junitxml=junit-integration.xml
+
+      - name: Upload integration report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integration-test-report
+          path: TestingPS/Laba-3/junit-integration.xml
+          if-no-files-found: ignore
+
+  e2e:
+    name: E2E tests (Playwright)
+    runs-on: ubuntu-latest
+    needs:
+      - integration
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: TestingPS/Laba-3/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          playwright install --with-deps chromium
+
+      - name: Run E2E tests
+        env:
+          BASE_URL: https://automationexercise.com
+        run: |
+          python -m pytest tests/e2e -m external -v \
+            --junitxml=junit-e2e.xml
+
+      - name: Upload E2E report and failure artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-playwright-report
+          path: |
+            TestingPS/Laba-3/junit-e2e.xml
+            TestingPS/Laba-3/test-results/
+          if-no-files-found: ignore
