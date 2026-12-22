@@ -1,0 +1,142 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint (Ruff)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Run Ruff
+        run: ruff check pages tests
+
+  unit:
+    name: Unit tests + coverage gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Run unit tests (coverage must be >= 80%)
+        run: |
+          pytest tests/unit --cov=pages --cov-branch --cov-report=term-missing --cov-report=xml:coverage.xml --junitxml=junit-unit.xml
+      - name: Upload unit reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-and-coverage-reports
+          path: |
+            coverage.xml
+            junit-unit.xml
+            htmlcov/
+          if-no-files-found: ignore
+
+  security:
+    name: Security audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Bandit security scan (medium/high findings fail)
+        run: bandit -r pages tests -ll
+      - name: Dependency vulnerability scan
+        run: pip-audit -r requirements.txt
+
+  build:
+    name: Build gate
+    runs-on: ubuntu-latest
+    needs: [lint, unit, security]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate Python sources
+        run: python -m compileall -q pages tests
+      - name: Build gate passed
+        run: echo "Build validation passed; downstream test stages may run."
+
+  integration:
+    name: Integration tests
+    runs-on: ubuntu-latest
+    needs: [build]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Run integration tests
+        env:
+          BASE_URL: https://automationexercise.com
+        run: pytest tests/integration -m external --junitxml=junit-integration.xml
+      - name: Upload integration report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integration-test-report
+          path: junit-integration.xml
+          if-no-files-found: ignore
+
+  e2e:
+    name: E2E tests (Playwright)
+    runs-on: ubuntu-latest
+    needs: [integration]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          playwright install --with-deps chromium
+      - name: Run E2E tests
+        env:
+          BASE_URL: https://automationexercise.com
+        run: pytest tests/e2e -m external --junitxml=junit-e2e.xml
+      - name: Upload E2E report and failure artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-playwright-report
+          path: |
+            junit-e2e.xml
+            test-results/
+          if-no-files-found: ignore
